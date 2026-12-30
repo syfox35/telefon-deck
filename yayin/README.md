@@ -1,4 +1,4 @@
-# Telefon Deck 4.1
+# Telefon Deck 4.2
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -25,3 +25,9 @@ Deck ana ekrandır. Sağa kaydırarak Performans, sola kaydırarak Müzik sayfas
 ## Ses mikseri
 
 Üst çubuktaki sürgü simgesi veya CS2 panelindeki Mikser düğmesi ses kanallarını açar. Discord, Brave ve Spotify sabittir. Oyunlar ve diğer uygulamalar Windows ses oturumu oluşturduklarında listelenir. Aynı uygulamanın farklı çıkışlardaki oturumları tek sürgüyle değişir. Brave sekmeleri ve tarayıcıdaki medya Brave kanalını paylaşır.
+
+## Logolar ve sözler
+
+Mikserde uygulama simgesine dokunarak o uygulamayı sustur veya sesini geri aç. Simgeler Windows'tan alınır. Simge bulunamazsa uygulamanın ilk harfi görünür.
+
+Müzik sayfasında Söz düğmesiyle LRC dosyası seçebilir veya düz metin yapıştırıp kaydedebilirsin. Sözler telefondaki tarayıcıda parça ve sanatçı adına göre saklanır. Zaman etiketli satırlar parça ilerledikçe değişir. Düz metni parmağınla kaydırabilirsin. Artı düğmesi kayıtlı sözleri değiştirir.
