@@ -32,7 +32,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 # Otomatik güncelleme: İndirilenler klasörüne sürüm numarası daha büyük bir telefon_deck
 # dosyası gelirse program onu kendi yerine kurup yeniden başlar.
-SURUM = 202612301253  # her yeni sürümde bu sayıyı büyüt
+SURUM = 202612301310  # her yeni sürümde bu sayıyı büyüt
 
 # Yeni sürümler internetten buradan alınır (GitHub). Boş bırakılırsa bakılmaz.
 GUNCELLEME_ADRESI = "https://raw.githubusercontent.com/syfox35/telefon-deck/main/telefon_deck.py"
@@ -140,8 +140,9 @@ SAYFA = """<!doctype html>
   /* tuşlar: boş bölme yok, son satır kalan yeri kendisi doldurur */
   #tuslar { display: flex; flex-wrap: wrap; gap: 9px; min-height: 0; flex: 2 1 0; }
   #tuslar .tus { flex: 1 1 calc(25% - 7px); }
-  #eylemler { display: grid; gap: 9px; min-height: 0; flex: 1 1 0;
-      grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
+  #eylemler { display: flex; gap: 9px; min-height: 0; flex: 1 1 0; }
+  #eylemler .tus { flex: 1 1 0; }
+  #tuslar:empty, #eylemler:empty { display: none; }
   .tus { display: flex; flex-direction: column; align-items: center; justify-content: center;
          gap: 5px; min-height: 0; min-width: 0; overflow: hidden; padding: 4px 2px; border-radius: 15px;
          font-size: 13px; font-weight: 700; line-height: 1.1; text-align: center;
@@ -292,7 +293,7 @@ SAYFA = """<!doctype html>
       max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
   .galust, .buyukalt { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .galust b { font-size: 19px; }
-  #galeri button.dugme, .buyukalt .dugme { background: #252933; border-radius: 999px; padding: 9px 16px;
+  #galeri button.dugme, .buyukalt .dugme, #duzenpanel .dugme { background: #252933; border-radius: 999px; padding: 9px 16px;
       font-size: 14px; color: #eef0f4; text-decoration: none; white-space: nowrap; }
   #galliste { flex: 1; min-height: 0; overflow-y: auto; display: grid; gap: 10px; align-content: start;
       grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
@@ -305,6 +306,23 @@ SAYFA = """<!doctype html>
   #sonfoto { position: fixed; right: 12px; bottom: 12px; z-index: 5; width: 190px; padding: 3px;
       border-radius: 12px; background: #eef0f4; box-shadow: 0 8px 24px #000b; }
   #sonfoto img { display: block; width: 100%; border-radius: 9px; }
+
+  /* tuş düzenleme: sağ tarafın yerine bu panel gelir */
+  body.duzen #sag > :not(#duzenpanel) { display: none !important; }
+  #duzenpanel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 7px; padding: 10px 12px;
+      border-radius: 18px; background: #1b1e25; font-size: 13px; color: #c9cfdb; }
+  #duzenpanel b { font-size: 17px; color: #eef0f4; }
+  .duzendugme { display: flex; gap: 6px; }
+  #duzenpanel .dugme { flex: 1; padding: 8px 6px; }
+  #duzenpanel .dugme.ana { background: #eef0f4; color: #14161b; font-weight: 700; }
+  #duzenpanel .dugme:disabled { opacity: .4; }
+  #gizliler { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-wrap: wrap;
+      align-content: flex-start; gap: 6px; }
+  #gizliler .tus { width: 62px; height: 54px; font-size: 10px; gap: 2px; border-radius: 11px; }
+  #gizliler .tus svg, #gizliler .tus .logo { width: 20px; height: 20px; }
+  body.duzen #tuslar .tus, body.duzen #eylemler .tus { outline: 2px dashed #ffffffaa; outline-offset: -4px; }
+  body.duzen #tuslar .tus.secili, body.duzen #eylemler .tus.secili { outline: 4px solid #fff;
+      transform: scale(.93); }
 
   @media (orientation: landscape) {
     main { grid-template-columns: minmax(0, 1fr) minmax(268px, 40%);
@@ -398,6 +416,17 @@ SAYFA = """<!doctype html>
     <div class="olcum" id="gpu"><div class="halka"><b class="isi">–</b></div>
       <div><div class="ad">GPU</div><div class="yuk">Yük –</div></div></div>
   </div>
+  <div id="duzenpanel" hidden>
+    <b>Tuşları düzenle</b>
+    <span>Yer değiştirmek için iki tuşa sırayla dokun.</span>
+    <div class="duzendugme">
+      <button class="dugme" id="gizle" disabled>Gizle</button>
+      <button class="dugme" id="sifirla">Sıfırla</button>
+      <button class="dugme ana" id="bitti">Bitti</button>
+    </div>
+    <span id="gizlibaslik">Gizlenenler (geri almak için dokun)</span>
+    <div id="gizliler">__GIZLILER__</div>
+  </div>
   </div>
 </main>
 <div id="galeri" hidden>
@@ -441,6 +470,10 @@ async function gonder(yol, sessizce) {
 
 document.querySelectorAll(".tus").forEach(function (tus) {
   tus.addEventListener("click", function () {
+    if (tus.dataset.ad) {  // müzik tuşları düzenlenmez
+      if (uzunBasildi) { uzunBasildi = false; return; }
+      if (duzen) { duzenDokun(tus); return; }
+    }
     if (navigator.vibrate) navigator.vibrate(25);
     tus.classList.add("basildi");
     setTimeout(function () { tus.classList.remove("basildi"); }, 140);
@@ -519,6 +552,106 @@ bul("buyukkapat").addEventListener("click", function () { bul("buyuk").hidden = 
 bul("yenisi").addEventListener("click", function () { if (sira > 0) buyut(sira - 1); });
 bul("eskisi").addEventListener("click", function () { if (sira < fotolar.length - 1) buyut(sira + 1); });
 
+// ---- tuş düzenleme: basılı tutunca açılır
+let duzen = false, secili = null, basiliSayaci = 0, uzunBasildi = false, basX = 0, basY = 0;
+let kayitSirasi = Promise.resolve(), sifirSayaci = 0;
+
+function sec(tus) {
+  if (secili) secili.classList.remove("secili");
+  secili = tus;
+  if (secili) secili.classList.add("secili");
+  document.getElementById("gizle").disabled = !secili;
+}
+
+function duzenAc(tus) {
+  duzen = true;
+  document.body.classList.add("duzen");
+  document.getElementById("duzenpanel").hidden = false;
+  if (macVar) { panelIstendi = false; panelCiz(); }
+  sec(tus);
+  if (navigator.vibrate) navigator.vibrate(60);
+}
+
+function duzenKapat() {
+  duzen = false;
+  sec(null);
+  document.body.classList.remove("duzen");
+  document.getElementById("duzenpanel").hidden = true;
+  if (macVar) { panelIstendi = true; panelCiz(); }
+}
+
+function duzenGonder(veri) {
+  kayitSirasi = kayitSirasi.then(async function () {
+    const cevap = await fetch("/duzen", { method: "POST", headers: { "X-Deck": "1" }, body: JSON.stringify(veri) });
+    if (!cevap.ok) bildir(await cevap.text(), 5000);
+  }).catch(function () { bildir(KOPUK, 4000); });
+  return kayitSirasi;
+}
+
+function duzenKaydet() {
+  const adlar = function (id) {
+    return Array.from(document.getElementById(id).querySelectorAll(".tus"), function (t) { return t.dataset.ad; });
+  };
+  duzenGonder({ ust: adlar("tuslar"), alt: adlar("eylemler"), gizli: adlar("gizliler") });
+}
+
+function duzenDokun(tus) {
+  if (tus.parentNode.id === "gizliler") {  // gizlenen tuş geri gelir
+    document.getElementById(tus.dataset.grup === "alt" ? "eylemler" : "tuslar").appendChild(tus);
+    sec(null);
+  } else if (!secili || secili === tus) {
+    sec(secili ? null : tus);
+    return;
+  } else {  // iki tuş yer değiştirir
+    const iz = document.createComment("");
+    secili.replaceWith(iz);
+    tus.replaceWith(secili);
+    iz.replaceWith(tus);
+    sec(null);
+  }
+  duzenKaydet();
+}
+
+document.addEventListener("pointerdown", function () { uzunBasildi = false; }, true);
+document.addEventListener("contextmenu", function (olay) { olay.preventDefault(); });
+document.querySelectorAll(".tus[data-ad]").forEach(function (tus) {
+  tus.addEventListener("pointerdown", function (olay) {
+    clearTimeout(basiliSayaci);
+    if (duzen) return;
+    basX = olay.clientX;
+    basY = olay.clientY;
+    basiliSayaci = setTimeout(function () { uzunBasildi = true; duzenAc(tus); }, 600);
+  });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(function (olayAdi) {
+    tus.addEventListener(olayAdi, function () { clearTimeout(basiliSayaci); });
+  });
+  tus.addEventListener("pointermove", function (olay) {
+    if (Math.abs(olay.clientX - basX) + Math.abs(olay.clientY - basY) > 20) clearTimeout(basiliSayaci);
+  });
+});
+
+document.getElementById("gizle").addEventListener("click", function () {
+  if (!secili) return;
+  if (document.querySelectorAll("#tuslar .tus, #eylemler .tus").length <= 1) {
+    bildir("Son tuş gizlenemez");
+    return;
+  }
+  const tus = secili;
+  sec(null);
+  document.getElementById("gizliler").appendChild(tus);
+  duzenKaydet();
+});
+document.getElementById("bitti").addEventListener("click", duzenKapat);
+document.getElementById("sifirla").addEventListener("click", function () {
+  const dugme = this;
+  if (!sifirSayaci) {  // yanlışlıkla sıfırlanmasın diye iki kez dokunulur
+    dugme.textContent = "Emin misin?";
+    sifirSayaci = setTimeout(function () { sifirSayaci = 0; dugme.textContent = "Sıfırla"; }, 3000);
+    return;
+  }
+  duzenGonder({}).then(function () { location.reload(); });
+});
+
 function yaz(id, metin) { document.getElementById(id).textContent = metin; }
 
 function sesGoster(deger) {
@@ -575,7 +708,7 @@ function panelCiz() {
 }
 macDugme.addEventListener("click", function () { panelIstendi = !panelIstendi; panelCiz(); });
 function macGoster(m) {
-  if (!!m !== macVar) { macVar = !!m; panelIstendi = true; panelCiz(); }
+  if (!!m !== macVar) { macVar = !!m; panelIstendi = !duzen; panelCiz(); }
   if (!m) return;
   const biliniyor = m.takim === "CT" || m.takim === "T";
   const bizT = m.takim === "T";
@@ -708,31 +841,80 @@ SIMGELER = {
 }
 
 
-def tus_html(no, yazili=True):
+def tus_html(no, yazili=True, grup=""):
     ad, hedef, renk, simge = TUMU[no]
     yazi = f"<span>{html.escape(ad)}</span>" if yazili else ""
-    tema, resimler = "", ""
-    if yazili:  # müzik tuşlarında görsel yok
+    tema, resimler, kimlik = "", "", ""
+    if yazili:  # müzik tuşlarında görsel yok, düzenlenmez
         tema = " t-" + kisa_ad(ad)
+        kimlik = f'data-ad="{kisa_ad(ad)}" data-grup="{grup}" '
         resimler = "".join(
             f'<img class="{sinif}" src="/{yol}/{no}" alt="" onerror="this.remove()" '
             f'onload="this.parentNode.classList.add(\'{ek}\')">'
             for sinif, yol, ek in (("arka", "arka", "resimli"), ("logo", "simge", "logolu")))
     return (
-        f'<button class="tus{tema}" data-no="{no}" data-tur="{html.escape(hedef)}" aria-label="{html.escape(ad)}" '
-        f'style="--renk:{renk};--isik:{renk}55">'
+        f'<button class="tus{tema}" data-no="{no}" {kimlik}data-tur="{html.escape(hedef)}" '
+        f'aria-label="{html.escape(ad)}" style="--renk:{renk};--isik:{renk}55">'
         f'{resimler}<svg viewBox="0 0 24 24" aria-hidden="true">{SIMGELER.get(simge, SIMGELER["uygulama"])}</svg>'
         f'{yazi}</button>'
     )
 
 
-def sayfa():
+# ---------------- Tuş düzeni (telefondan değiştirilir) ----------------
+
+DUZEN_DOSYASI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tus_duzeni.json")
+
+
+def tus_duzeni():
+    """Hangi tuş üstte, altta ya da gizli: {"ust": [numaralar], "alt": [...], "gizli": [...]}"""
     n, m = len(BUTONLAR), len(BUTONLAR) + len(EYLEMLER)
-    y = m + len(MEDYA)
+    varsayilan = {"ust": [*range(n), *range(m + len(MEDYA), len(TUMU))], "alt": list(range(n, m))}
+    numara = {kisa_ad(TUMU[i][0]): i for i in varsayilan["ust"] + varsayilan["alt"]}
+    try:
+        with open(DUZEN_DOSYASI, encoding="utf-8") as dosya:
+            kayit = json.load(dosya)
+    except (OSError, ValueError):
+        kayit = {}
+    sonuc, kullanilan = {"gizli": [], "ust": [], "alt": []}, set()
+    for grup, liste in sonuc.items():
+        kayitli = kayit.get(grup) if isinstance(kayit, dict) else None
+        for ad in kayitli if isinstance(kayitli, list) else []:
+            no = numara.get(ad) if isinstance(ad, str) else None
+            if no is not None and no not in kullanilan:
+                liste.append(no)
+                kullanilan.add(no)
+    for grup in ("ust", "alt"):  # kayıtta olmayan (yeni eklenen) tuşlar yerine gelir
+        sonuc[grup] += [no for no in varsayilan[grup] if no not in kullanilan]
+    return sonuc
+
+
+def duzen_kaydet(veri):
+    """Telefondan gelen düzeni saklar. Boş gelirse ilk haline döner."""
+    if not isinstance(veri, dict):
+        raise ValueError("geçersiz düzen")
+    if not veri:
+        if os.path.exists(DUZEN_DOSYASI):
+            os.remove(DUZEN_DOSYASI)
+        return
+    temiz = {g: [a for a in veri.get(g, []) if isinstance(a, str)][:50] for g in ("ust", "alt", "gizli")}
+    with open(DUZEN_DOSYASI + ".yeni", "w", encoding="utf-8") as dosya:
+        json.dump(temiz, dosya)
+    os.replace(DUZEN_DOSYASI + ".yeni", DUZEN_DOSYASI)
+
+
+def sayfa():
+    n = len(BUTONLAR) + len(EYLEMLER)
+    duzen = tus_duzeni()
+    varsayilan_alt = range(len(BUTONLAR), n)
+
+    def tuslar(numaralar):
+        return "".join(tus_html(i, grup="alt" if i in varsayilan_alt else "ust") for i in numaralar)
+
     return (SAYFA
-            .replace("__BUTONLAR__", "".join(tus_html(i) for i in [*range(n), *range(y, len(TUMU))]))
-            .replace("__EYLEMLER__", "".join(tus_html(i) for i in range(n, m)))
-            .replace("__MEDYA__", "".join(tus_html(i, False) for i in range(m, y))))
+            .replace("__BUTONLAR__", tuslar(duzen["ust"]))
+            .replace("__EYLEMLER__", tuslar(duzen["alt"]))
+            .replace("__GIZLILER__", tuslar(duzen["gizli"]))
+            .replace("__MEDYA__", "".join(tus_html(i, False) for i in range(n, n + len(MEDYA)))))
 
 
 # ---------------- Program açma ----------------
@@ -2220,6 +2402,10 @@ Bilgisayarda `telefon_deck.py` çalışır, telefon tarayıcıdan bağlanır.
   program onu kendi yerine kurar. Eski hali `telefon_deck_yedek.bak` olarak kalır.
 - Kodu değiştiren kişi ya da yapay zekâ `SURUM` sayısını büyütmeli.
 
+## Tuşları düzenleme
+- Telefonda bir tuşa basılı tut: iki tuşa dokunup yerlerini değiştir, gizle ya da geri getir.
+- Düzen `tus_duzeni.json` dosyasında saklanır.
+
 ## Kendi görsellerin
 - `gorseller` klasörüne `cs2.png` (logo) ya da `cs2_arka.jpg` (arka plan) gibi resim koy.
 
@@ -2326,6 +2512,15 @@ class Istek(BaseHTTPRequestHandler):
             # yeni sürüm açılırken eskisi kendini kapatır
             self.yanit(200, "kapanıyor")
             return threading.Thread(target=self.server.shutdown).start()
+        if self.path == "/duzen":
+            boy = self.headers.get("Content-Length", "")
+            if not boy.isdecimal() or int(boy) > 10_000:
+                return self.yanit(400, "Geçersiz istek")
+            try:
+                duzen_kaydet(json.loads(self.rfile.read(int(boy))))
+            except (ValueError, TypeError, OSError) as hata:
+                return self.yanit(500, f"Düzen kaydedilemedi: {hata}")
+            return self.yanit(200, "Kaydedildi")
         parca = self.path.strip("/").split("/")
         if len(parca) != 2 or not parca[1].isdecimal():
             return self.yanit(404, "Geçersiz istek")
