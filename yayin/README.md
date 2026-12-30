@@ -1,4 +1,4 @@
-# Telefon Deck 3.8.3
+# Telefon Deck 4.0
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -17,3 +17,7 @@ Yayıncı telefon_deck.py içindeki SURUM sayısını artırır. deck.zip kökü
 Brave’de brave://extensions adresini açıp geliştirici modunu etkinleştir. Windows paketindeki brave-kur.cmd dosyasına çift tıkla. Açılan pencerede seçili BraveSekme klasörünü uzantılar sayfasına sürükle. Bu klasör bilgisayarına özel bağlantı bilgisi içerir, paylaşma.
 
 Aynı profilde iki ayrı monitörde normal Brave penceresi aç. İstediğin sekmeyi öne getir ve telefonun ana ekranında üst çubuktaki Sekme taşı tuşuna dokun. Diğer monitörde tek bir açık hedef pencere olmalı. Diğer ekrana tuşu tüm pencereyi taşır.
+
+## Sayfalar
+
+Deck ana ekrandır. Sağa kaydırarak Performans, sola kaydırarak Müzik sayfasını aç. Üstteki üç simgeyle doğrudan sayfa seçebilirsin. Performans grafikleri sayfanın açık kaldığı son 60 saniyeyi gösterir. Veri bulunmayan aralıklarda çizgi kesilir. Ses, sarma, düzenleme, galeri ve maç kontrolleri kaydırmadan bağımsızdır.
