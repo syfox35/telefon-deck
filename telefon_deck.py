@@ -32,7 +32,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 # Otomatik güncelleme: İndirilenler klasörüne sürüm numarası daha büyük bir telefon_deck
 # dosyası gelirse program onu kendi yerine kurup yeniden başlar.
-SURUM = 202612301325  # her yeni sürümde bu sayıyı büyüt
+SURUM = 202612301335  # her yeni sürümde bu sayıyı büyüt
 
 # Yeni sürümler internetten buradan alınır (GitHub). Boş bırakılırsa bakılmaz.
 GUNCELLEME_ADRESI = "https://raw.githubusercontent.com/syfox35/telefon-deck/main/telefon_deck.py"
@@ -208,13 +208,13 @@ SAYFA = """<!doctype html>
 
   /* Spotify kartı: arka plan albüm kapağının renklerini alır */
   #calan { position: relative; isolation: isolate; overflow: hidden; min-width: 0; min-height: 0;
-           display: flex; flex-direction: column; justify-content: space-evenly; gap: 8px; padding: 10px 12px;
+           display: flex; flex-direction: column; justify-content: space-evenly; gap: 4px; padding: 8px 12px;
            border-radius: 20px; background: linear-gradient(150deg, #1d3a2c, #1b1e25 65%);
            box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
   #calan::before { content: ""; position: absolute; inset: -30px; z-index: -1;
            background: var(--resim, none) center / cover; filter: blur(22px) brightness(.5) saturate(1.6); }
   .parca { display: flex; align-items: center; gap: 12px; min-width: 0; }
-  #kapakkutu { flex: none; position: relative; width: min(92px, 24vh); aspect-ratio: 1;
+  #kapakkutu { flex: none; position: relative; width: min(66px, 18vh); aspect-ratio: 1;
            display: grid; place-items: center; overflow: hidden; border-radius: 14px; background: #ffffff14;
            box-shadow: 0 6px 16px #0007; }
   #kapakkutu svg { width: 42%; height: 42%; fill: #8a92a3; }
@@ -225,10 +225,15 @@ SAYFA = """<!doctype html>
            -webkit-line-clamp: 2; }
   #sanatci { font-size: 14px; color: #d3d8e2; min-height: 1.2em; margin-top: 3px; white-space: nowrap; }
   #calan.durdu #sarki, #calan.durdu #sanatci { color: #a7aebd; }
+  #ilerleme { display: flex; align-items: center; gap: 7px; font-size: 11px; line-height: 1;
+      font-variant-numeric: tabular-nums; color: #d3d8e2; }
+  .cizgi { flex: 1; height: 4px; border-radius: 2px; overflow: hidden; background: #ffffff33; }
+  .cizgi i { display: block; height: 100%; width: 0; background: #fff; }
+  .parca { cursor: pointer; }
   #medya { display: flex; justify-content: center; align-items: center; gap: 30px; }
-  #medya .tus { flex: none; width: 40px; height: 40px; padding: 0; border-radius: 50%;
+  #medya .tus { flex: none; width: 34px; height: 34px; padding: 0; border-radius: 50%;
            background: rgba(255,255,255,.14); box-shadow: none; }
-  #medya .tus:nth-child(2) { width: 48px; height: 48px; background: #fff; color: #14161b; }
+  #medya .tus:nth-child(2) { width: 42px; height: 42px; background: #fff; color: #14161b; }
   #medya .tus:active, #medya .tus.basildi { transform: scale(.9); box-shadow: none; }
   #medya .tus svg { width: 52%; height: 52%; fill: currentColor; stroke: none; filter: none; }
   #calan.durdu #medya .dur, #calan:not(.durdu) #medya .cal { display: none; }
@@ -327,6 +332,47 @@ SAYFA = """<!doctype html>
   #perde { position: fixed; inset: 0; z-index: 9; width: 100%; background: #14161bf2; font-size: 22px;
       font-weight: 700; }
 
+  /* detaylı müzik ekranı */
+  #muzik { position: fixed; inset: 0; z-index: 6; isolation: isolate; overflow: hidden; display: flex;
+      flex-direction: column; gap: 8px; background: #14161b; padding: max(10px, env(safe-area-inset-top))
+      max(16px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+  #muzik::before { content: ""; position: absolute; inset: -40px; z-index: -1;
+      background: var(--resim, none) center / cover; filter: blur(36px) brightness(.38) saturate(1.5); }
+  #muzik .dugme { background: #ffffff1f; border-radius: 999px; padding: 7px 16px; font-size: 14px; }
+  .muzikgovde { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 22px; }
+  #mkapak { flex: none; position: relative; width: min(38vw, 72vh); aspect-ratio: 1; display: grid;
+      place-items: center; overflow: hidden; border-radius: 20px; background: #ffffff14; box-shadow: 0 12px 34px #0009; }
+  #mkapak svg { width: 38%; height: 38%; fill: #8a92a3; }
+  #mresim { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .muzikbilgi { flex: 1; min-width: 0; max-width: 520px; display: flex; flex-direction: column; gap: 5px; }
+  #msarki, #msanatci, #malbum { overflow: hidden; line-height: 1.2; }
+  #msarki { font-size: 25px; font-weight: 700; display: -webkit-box; -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2; }
+  #msanatci, #malbum { white-space: nowrap; text-overflow: ellipsis; }
+  #msanatci { font-size: 17px; color: #e3e6ee; }
+  #malbum { font-size: 14px; color: #aab1c0; min-height: 1.2em; }
+  #sar { --y: 28px; --dolgu: #46d68a; border-radius: 9px; margin-top: 4px; }
+  #sar::-webkit-slider-thumb { margin-top: 2px; }
+  .sureler { display: flex; justify-content: space-between; font-size: 13px; margin-top: 3px;
+      font-variant-numeric: tabular-nums; color: #d3d8e2; }
+  .mtuslar { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+  .mtuslar button { position: relative; flex: none; width: 46px; height: 46px; border-radius: 50%;
+      background: #ffffff1c; display: grid; place-items: center; }
+  .mtuslar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8;
+      stroke-linecap: round; stroke-linejoin: round; }
+  .mtuslar svg.dolu { fill: currentColor; stroke: none; }
+  .mtuslar #moynat { width: 60px; height: 60px; background: #fff; color: #14161b; }
+  #muzik.durdu .dur, #muzik:not(.durdu) .cal { display: none; }
+  .mtuslar button.acik { color: #46d68a; background: #46d68a2b; }
+  .mtuslar button:disabled { opacity: .3; }
+  #bir { position: absolute; right: 8px; top: 6px; font: 700 11px sans-serif; display: none; }
+  #tekrar.tek #bir { display: block; }
+  @media (orientation: portrait) {
+    .muzikgovde { flex-direction: column; justify-content: space-evenly; gap: 12px; }
+    #mkapak { width: min(78vw, 40vh); }
+    .muzikbilgi { flex: none; width: 100%; }
+  }
+
   @media (orientation: landscape) {
     main { grid-template-columns: minmax(0, 1fr) minmax(268px, 40%);
            grid-template-rows: auto minmax(0, 1fr);
@@ -358,7 +404,7 @@ SAYFA = """<!doctype html>
     .tus svg, .tus.logolu .logo { width: 24px; height: 24px; }
     .tus.logolu svg { display: none; }
     #calan { padding: 6px 9px; gap: 3px; }
-    #kapakkutu { width: min(58px, 20vh); border-radius: 10px; }
+    #kapakkutu { width: min(50px, 17vh); border-radius: 10px; }
     #sarki { font-size: 15px; }
     #sanatci { font-size: 12px; margin-top: 1px; }
     #medya { gap: 22px; }
@@ -406,6 +452,7 @@ SAYFA = """<!doctype html>
         <div id="sanatci"></div>
       </div>
     </div>
+    <div id="ilerleme" hidden><span id="gecen">0:00</span><div class="cizgi"><i id="dolan"></i></div><span id="toplam">0:00</span></div>
     <div id="medya">__MEDYA__</div>
   </div>
   <div id="sesbolumu">
@@ -445,6 +492,31 @@ SAYFA = """<!doctype html>
   </div>
 </div>
 <button id="sonfoto" hidden><img alt="Son ekran görüntüsü, büyütmek için dokun"></button>
+<div id="muzik" hidden>
+  <div class="galust"><b id="mkaynak">Şu an çalıyor</b><button class="dugme" id="muzikkapat">Kapat</button></div>
+  <div class="muzikgovde">
+    <div id="mkapak">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3l11-2v15.5a3.5 3.5 0 1 1-2-3.16V6.4L11 7.7v11.8a3.5 3.5 0 1 1-2-3.16z"/></svg>
+      <img id="mresim" alt="" hidden>
+    </div>
+    <div class="muzikbilgi">
+      <div id="msarki"></div>
+      <div id="msanatci"></div>
+      <div id="malbum"></div>
+      <div id="msarma">
+        <input id="sar" type="range" min="0" max="100" value="0" aria-label="Şarkıda ileri geri sar">
+        <div class="sureler"><span id="mgecen">0:00</span><span id="mtoplam">0:00</span></div>
+      </div>
+      <div class="mtuslar">
+        <button id="karistir" aria-label="Karışık çal"><svg viewBox="0 0 24 24"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></button>
+        <button data-m="ONCEKI" aria-label="Önceki"><svg viewBox="0 0 24 24" class="dolu"><path d="M6 5h2.4v14H6zM19 5v14L9 12z"/></svg></button>
+        <button data-m="OYNAT" id="moynat" aria-label="Durdur ya da oynat"><svg viewBox="0 0 24 24" class="dolu"><path class="cal" d="M8 5v14l11-7z"/><path class="dur" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+        <button data-m="SONRAKI" aria-label="Sonraki"><svg viewBox="0 0 24 24" class="dolu"><path d="M15.6 5H18v14h-2.4zM5 5l10 7-10 7z"/></svg></button>
+        <button id="tekrar" aria-label="Tekrar"><svg viewBox="0 0 24 24"><path d="M4 12V9a3 3 0 0 1 3-3h13M17 3l3 3-3 3M20 12v3a3 3 0 0 1-3 3H4M7 21l-3-3 3-3"/></svg><i id="bir">1</i></button>
+      </div>
+    </div>
+  </div>
+</div>
 <div id="bildirim" role="status"></div>
 <script>
 const kaydirici = document.getElementById("ses");
@@ -655,6 +727,78 @@ document.getElementById("sifirla").addEventListener("click", function () {
   duzenGonder({}).then(function () { location.reload(); });
 });
 
+// ---- müzik: süre çubuğu ve detaylı ekran
+let parcaBilgi = null, parcaAni = 0, sariliyor = false;
+
+function sureYaz(sn) {
+  sn = Math.max(0, Math.floor(sn));
+  const s = Math.floor(sn / 3600), d = Math.floor(sn / 60) % 60, ss = String(sn % 60).padStart(2, "0");
+  return s ? s + ":" + String(d).padStart(2, "0") + ":" + ss : d + ":" + ss;
+}
+
+function simdikiKonum() {
+  if (!parcaBilgi) return 0;
+  const gecen = parcaBilgi.caliyor ? (Date.now() - parcaAni) / 1000 : 0;
+  return Math.min(parcaBilgi.sure || 0, (parcaBilgi.konum || 0) + gecen);
+}
+
+function ilerlemeCiz() {
+  const sure = parcaBilgi && parcaBilgi.sure || 0, konum = simdikiKonum();
+  bul("ilerleme").hidden = !sure;
+  bul("msarma").hidden = !sure;
+  if (!sure) return;
+  const oran = konum / sure * 100;
+  bul("dolan").style.width = oran + "%";
+  bul("gecen").textContent = sureYaz(konum);
+  bul("toplam").textContent = bul("mtoplam").textContent = sureYaz(sure);
+  if (sariliyor) return;
+  bul("sar").max = Math.floor(sure);
+  bul("sar").value = Math.floor(konum);
+  bul("sar").style.setProperty("--dolu", oran + "%");
+  bul("mgecen").textContent = sureYaz(konum);
+}
+
+function parcaGoster(c) {
+  parcaBilgi = c;
+  parcaAni = Date.now();
+  bul("msarki").textContent = c ? c.sarki : "Şu an bir şey çalmıyor";
+  bul("msanatci").textContent = c && c.sanatci || "";
+  bul("malbum").textContent = c && c.album ? "Albüm: " + c.album : "";
+  bul("mkaynak").textContent = c && c.kaynak ? c.kaynak + (c.caliyor ? " çalıyor" : " duraklatıldı") : "Şu an çalıyor";
+  bul("muzik").classList.toggle("durdu", !c || !c.caliyor);
+  bul("karistir").disabled = !c || c.karisik === null || c.karisik === undefined;
+  bul("karistir").classList.toggle("acik", !!(c && c.karisik));
+  bul("tekrar").disabled = !c || !c.tekrar;
+  bul("tekrar").classList.toggle("acik", !!c && (c.tekrar === "List" || c.tekrar === "Track"));
+  bul("tekrar").classList.toggle("tek", !!c && c.tekrar === "Track");
+  const no = c && c.kapak;
+  if (no) bul("mresim").src = "/kapak/" + no;
+  bul("mresim").hidden = !no;
+  bul("muzik").style.setProperty("--resim", no ? "url(/kapak/" + no + ")" : "none");
+  ilerlemeCiz();
+}
+
+setInterval(ilerlemeCiz, 500);
+document.querySelector(".parca").addEventListener("click", function () { bul("muzik").hidden = false; });
+bul("muzikkapat").addEventListener("click", function () { bul("muzik").hidden = true; });
+document.querySelectorAll("[data-m]").forEach(function (dugme) {
+  dugme.addEventListener("click", function () { document.querySelector('[data-tur="' + dugme.dataset.m + '"]').click(); });
+});
+["karistir", "tekrar"].forEach(function (ne) {
+  bul(ne).addEventListener("click", function () { gonder("/medya/" + ne, true).then(durumAl); });
+});
+bul("sar").addEventListener("input", function () {
+  sariliyor = true;
+  bul("sar").style.setProperty("--dolu", bul("sar").value / bul("sar").max * 100 + "%");
+  bul("mgecen").textContent = sureYaz(bul("sar").value);
+});
+bul("sar").addEventListener("change", async function () {
+  const hedef = Number(bul("sar").value);
+  if (await gonder("/medya/sar/" + hedef, true) && parcaBilgi) { parcaBilgi.konum = hedef; parcaAni = Date.now(); }
+  sariliyor = false;
+  ilerlemeCiz();
+});
+
 function yaz(id, metin) { document.getElementById(id).textContent = metin; }
 
 function sesGoster(deger) {
@@ -744,8 +888,9 @@ async function durumAl() {
     mik.querySelector("span").textContent = d.mikrofon_kapali ? "Mik. kapalı" : "Mikrofon";
     const c = d.calan;
     document.getElementById("sarki").textContent = c ? c.sarki : "Şu an bir şey çalmıyor";
-    document.getElementById("sanatci").textContent =
-      !c ? "" : c.caliyor ? c.sanatci : "Duraklatıldı";
+    document.getElementById("sanatci").textContent = !c ? "" :
+      !c.caliyor ? "Duraklatıldı" : [c.sanatci, c.album].filter(Boolean).join(" · ");
+    parcaGoster(c);
     document.getElementById("calan").classList.toggle("durdu", !c || !c.caliyor);
     kapakGoster(c && c.kapak);
     macGoster(d.cs2);
@@ -1338,6 +1483,7 @@ Add-Type -AssemblyName System.Runtime.WindowsRuntime
 $yoneticiTuru = [Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager, Windows.Media.Control, ContentType=WindowsRuntime]
 $bilgiTuru = [Windows.Media.Control.GlobalSystemMediaTransportControlsSessionMediaProperties, Windows.Media.Control, ContentType=WindowsRuntime]
 $akisTuru = [Windows.Storage.Streams.IRandomAccessStreamWithContentType, Windows.Storage.Streams, ContentType=WindowsRuntime]
+$tekrarTuru = [Windows.Media.MediaPlaybackAutoRepeatMode, Windows.Media, ContentType=WindowsRuntime]
 $asTask = ([System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1' })[0]
 function Bekle($islem, $tur) {
     $gorev = $asTask.MakeGenericMethod($tur).Invoke($null, @($islem))
@@ -1347,7 +1493,7 @@ function Bekle($islem, $tur) {
 $yonetici = Bekle ($yoneticiTuru::RequestAsync()) $yoneticiTuru
 while ($null -ne ($satir = [Console]::In.ReadLine())) {
     try {
-        $komut, $kimlik = $satir.Split('|', 2)
+        $komut, $kimlik, $deger = $satir.Split('|', 3)
         $oturumlar = @($yonetici.GetSessions())
         if ($komut -eq 'DURUM') {
             $guncel = $yonetici.GetCurrentSession()
@@ -1355,9 +1501,21 @@ while ($null -ne ($satir = [Console]::In.ReadLine())) {
             foreach ($o in $oturumlar) {
                 try {
                     $b = Bekle ($o.TryGetMediaPropertiesAsync()) $bilgiTuru
-                    $liste += @{ kimlik = $o.SourceAppUserModelId; sarki = $b.Title; sanatci = $b.Artist
-                        caliyor = ($o.GetPlaybackInfo().PlaybackStatus.ToString() -eq 'Playing')
+                    $d = $o.GetPlaybackInfo()
+                    $kayit = @{ kimlik = $o.SourceAppUserModelId; sarki = $b.Title; sanatci = $b.Artist
+                        album = $b.AlbumTitle
+                        caliyor = ($d.PlaybackStatus.ToString() -eq 'Playing')
+                        karisik = $d.IsShuffleActive
+                        tekrar = "$($d.AutoRepeatMode)"
                         guncel = ($null -ne $guncel -and $guncel.SourceAppUserModelId -eq $o.SourceAppUserModelId) }
+                    try {
+                        $t = $o.GetTimelineProperties()
+                        $kayit.konum = $t.Position.TotalSeconds - $t.StartTime.TotalSeconds
+                        $kayit.sure = $t.EndTime.TotalSeconds - $t.StartTime.TotalSeconds
+                        $kayit.bas = $t.StartTime.TotalSeconds
+                        $kayit.gecen = ([DateTimeOffset]::Now - $t.LastUpdatedTime).TotalSeconds
+                    } catch {}
+                    $liste += $kayit
                 } catch {}
             }
             $cevap = @{ oturumlar = $liste }
@@ -1368,6 +1526,9 @@ while ($null -ne ($satir = [Console]::In.ReadLine())) {
                 if ($komut -eq 'OYNAT') { $cevap.tamam = Bekle ($o.TryTogglePlayPauseAsync()) ([bool]) }
                 if ($komut -eq 'SONRAKI') { $cevap.tamam = Bekle ($o.TrySkipNextAsync()) ([bool]) }
                 if ($komut -eq 'ONCEKI') { $cevap.tamam = Bekle ($o.TrySkipPreviousAsync()) ([bool]) }
+                if ($komut -eq 'SAR') { $cevap.tamam = Bekle ($o.TryChangePlaybackPositionAsync([long]([double]::Parse($deger, [Globalization.CultureInfo]::InvariantCulture) * 10000000))) ([bool]) }
+                if ($komut -eq 'KARISTIR') { $cevap.tamam = Bekle ($o.TryChangeShuffleActiveAsync($deger -eq '1')) ([bool]) }
+                if ($komut -eq 'TEKRAR') { $cevap.tamam = Bekle ($o.TryChangeAutoRepeatModeAsync([Enum]::Parse($tekrarTuru, $deger))) ([bool]) }
                 if ($komut -eq 'RESIM') {
                     $b = Bekle ($o.TryGetMediaPropertiesAsync()) $bilgiTuru
                     if ($null -ne $b.Thumbnail) {
@@ -1475,21 +1636,84 @@ def video_resmi(kimlik, sarki):
     return _kapak_sayaci
 
 
+def zaman_bilgisi(oturum):
+    """(kaçıncı saniyede, toplam saniye). Bilinmiyorsa (0, 0)."""
+    try:
+        sure, konum = float(oturum.get("sure") or 0), float(oturum.get("konum") or 0)
+        gecen = float(oturum.get("gecen") or 0)
+    except (TypeError, ValueError):
+        return 0, 0
+    if sure <= 0:
+        return 0, 0
+    # Oynatıcı konumu arada bir bildirir: çalıyorsa son bildirimden beri geçen süre eklenir
+    if oturum.get("caliyor") and 0 < gecen <= sure:
+        konum += gecen
+    return round(max(0, min(konum, sure)), 1), round(sure, 1)
+
+
+_albumler = {}  # (sanatçı, şarkı) -> albüm adı
+
+
+def album_adi(sanatci, sarki):
+    """Oynatıcı albümü söylemiyorsa internetten bulur (arka planda)."""
+    anahtar = (sanatci, sarki)
+    if anahtar not in _albumler:
+        _albumler[anahtar] = ""
+
+        def ara():
+            try:
+                veri = json_oku("https://api.deezer.com/search?" + urllib.parse.urlencode(
+                    {"q": f"{sanatci.split(',')[0]} {sarki}", "limit": 10}))
+                for s in veri.get("data", []):
+                    if (sanatci_tutuyor(sanatci, (s.get("artist") or {}).get("name", ""))
+                            and duz(s.get("title", "")) == duz(sarki)):
+                        _albumler[anahtar] = (s.get("album") or {}).get("title", "")
+                        return
+            except (OSError, ValueError, AttributeError):
+                _albumler.pop(anahtar, None)  # sonra tekrar denenir
+
+        threading.Thread(target=ara, daemon=True).start()
+    return _albumler.get(anahtar, "")
+
+
 def calan_bilgisi():
     """Deck'teki kartta gösterilecek şey: video ya da şarkı."""
     oturum = oturum_sec()
     if oturum and oturum.get("sarki"):
+        spotify = "spotify" in oturum["kimlik"].lower()
+        konum, sure = zaman_bilgisi(oturum)
         sonuc = {"sarki": oturum["sarki"], "sanatci": oturum.get("sanatci") or "",
-                 "caliyor": bool(oturum.get("caliyor"))}
-        if "spotify" not in oturum["kimlik"].lower():
+                 "album": oturum.get("album") or "", "caliyor": bool(oturum.get("caliyor")),
+                 "konum": konum, "sure": sure, "karisik": oturum.get("karisik"),
+                 "tekrar": oturum.get("tekrar") or "", "kaynak": "Spotify" if spotify else "Tarayıcı"}
+        if not spotify:
             sonuc["kapak"] = video_resmi(oturum["kimlik"], sonuc["sarki"])
         elif sonuc["sanatci"]:
             sonuc["kapak"] = kapak_numarasi(sonuc["sanatci"], sonuc["sarki"])
+            sonuc["album"] = sonuc["album"] or album_adi(sonuc["sanatci"], sonuc["sarki"])
         return sonuc
     sonuc = calan_sarki()
     if sonuc and sonuc["sanatci"]:
         sonuc["kapak"] = kapak_numarasi(sonuc["sanatci"], sonuc["sarki"])
+        sonuc["album"] = album_adi(sonuc["sanatci"], sonuc["sarki"])
+        sonuc["kaynak"] = "Spotify"
     return sonuc
+
+
+def medya_ayari(ne, deger=0):
+    """Sarma, karıştırma ve tekrar. Başarılıysa True."""
+    oturum = oturum_sec()
+    if not oturum:
+        return False
+    if ne == "sar":
+        komut, veri = "SAR", str(float(oturum.get("bas") or 0) + deger)
+    elif ne == "karistir":
+        komut, veri = "KARISTIR", "0" if oturum.get("karisik") else "1"
+    else:  # tekrar: kapalı -> liste -> tek şarkı -> kapalı
+        komut = "TEKRAR"
+        veri = {"List": "Track", "Track": "None"}.get(oturum.get("tekrar"), "List")
+    cevap = medya_sor(f"{komut}|{oturum['kimlik']}|{veri}")
+    return bool(cevap and cevap.get("tamam"))
 
 
 # ---------------- Donanım Arşivi (Brave, 2. ekran) ----------------
@@ -2449,6 +2673,7 @@ Bilgisayarda `telefon_deck.py` çalışır, telefon tarayıcıdan bağlanır.
 - Uygulamalar: CS2, LoL, Steam, Discord, Donanım Arşivi (2. ekrandaki Brave), YouTube,
   ChatGPT, Claude, Antigravity, Diğer ekrana (pencereyi öbür monitöre atar)
 - Alt sıra: Mikrofon (Discord), Ses aç/kapat, Ekran foto, Klip (Medal), Galeri (ekran görüntüleri telefonda)
+- Müzik kartında şarkının süresi ve albümü yazar; kapağa dokununca detaylı ekran açılır (sarma, karışık, tekrar).
 - Sağ taraf: saat, çalan şarkı ya da video (kapak ve oynatma tuşları), ses çubuğu, CPU/GPU ısısı ve yükü
 - CS2 maçında skor ve öldürme/asist/ölüm paneli
 
@@ -2578,6 +2803,16 @@ class Istek(BaseHTTPRequestHandler):
             if self.client_address[0] == "127.0.0.1":  # sadece kabloyla bağlı telefon
                 TELEFON_HAZIR.set()
             return self.yanit(200, "ok")
+        if self.path.startswith("/medya/"):
+            _, ne, *deger = self.path[1:].split("/")
+            if ne not in ("sar", "karistir", "tekrar") or (ne == "sar" and not (deger and deger[0].isdecimal())):
+                return self.yanit(404, "Geçersiz istek")
+            try:
+                if medya_ayari(ne, int(deger[0]) if ne == "sar" else 0):
+                    return self.yanit(200, "ok")
+                return self.yanit(409, "Bu oynatıcı bunu desteklemiyor")
+            except Exception as hata:
+                return self.yanit(500, f"Olmadı: {hata}")
         if self.path == "/duzen":
             boy = self.headers.get("Content-Length", "")
             if not boy.isdecimal() or int(boy) > 10_000:
