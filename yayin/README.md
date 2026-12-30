@@ -1,4 +1,4 @@
-# Telefon Deck 4.2
+# Telefon Deck 4.2.1
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -31,3 +31,5 @@ Deck ana ekrandır. Sağa kaydırarak Performans, sola kaydırarak Müzik sayfas
 Mikserde uygulama simgesine dokunarak o uygulamayı sustur veya sesini geri aç. Simgeler Windows'tan alınır. Simge bulunamazsa uygulamanın ilk harfi görünür.
 
 Müzik sayfasında Söz düğmesiyle LRC dosyası seçebilir veya düz metin yapıştırıp kaydedebilirsin. Sözler telefondaki tarayıcıda parça ve sanatçı adına göre saklanır. Zaman etiketli satırlar parça ilerledikçe değişir. Düz metni parmağınla kaydırabilirsin. Artı düğmesi kayıtlı sözleri değiştirir.
+
+USB bağlantısında otomatik dokunma kısıtlıysa telefonun kilidini açıp ekrandaki tam ekran düğmesine dokun. Güncelleme denetimi açılıştan 60 saniye sonra başlar.
