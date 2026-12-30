@@ -1,4 +1,4 @@
-# Telefon Deck 4.0
+# Telefon Deck 4.0.1
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
