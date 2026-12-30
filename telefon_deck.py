@@ -32,7 +32,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 # Otomatik güncelleme: İndirilenler klasörüne sürüm numarası daha büyük bir telefon_deck
 # dosyası gelirse program onu kendi yerine kurup yeniden başlar.
-SURUM = 202612301320  # her yeni sürümde bu sayıyı büyüt
+SURUM = 202612301325  # her yeni sürümde bu sayıyı büyüt
 
 # Yeni sürümler internetten buradan alınır (GitHub). Boş bırakılırsa bakılmaz.
 GUNCELLEME_ADRESI = "https://raw.githubusercontent.com/syfox35/telefon-deck/main/telefon_deck.py"
@@ -1897,12 +1897,16 @@ def telefonda_ac(adb, seri):
     telefona_dokun(adb, seri, "keyevent", "224")  # ekranı aç
     adb_calistir(adb, "-s", seri, "shell", "wm", "dismiss-keyguard")  # şifresiz kilidi geç
     if "package:" in adb_calistir(adb, "-s", seri, "shell", "pm", "path", KIOSK)[1]:
-        kod, cikti = adb_calistir(adb, "-s", seri, "shell", "am", "start", "-a", "android.intent.action.VIEW",
-                                  "-d", f"http://127.0.0.1:{PORT}/kiosk", "-p", KIOSK)
-        if kod == 0 and "Error" not in cikti:
-            print("Telefon kabloyla bağlandı, deck Fully Kiosk'ta açıldı.")
-            return True
-        print("Fully Kiosk açılamadı, tarayıcı deneniyor:", cikti.strip())
+        # önce adresle, olmazsa uygulamanın kendisini aç (Start URL'deki sayfa gelir)
+        for ek in (["-a", "android.intent.action.VIEW", "-d", f"http://127.0.0.1:{PORT}/kiosk", "-p", KIOSK],
+                   ["-n", KIOSK + "/.MainActivity"]):
+            kod, cikti = adb_calistir(adb, "-s", seri, "shell", "am", "start", *ek)
+            if kod == 0 and "Error" not in cikti:
+                print("Telefon kabloyla bağlandı, deck Fully Kiosk'ta açıldı.")
+                return True
+            print("Fully Kiosk açılamadı:", cikti.strip())
+    else:
+        print("Telefonda Fully Kiosk bulunamadı, tarayıcı açılıyor.")
     ac = ["-s", seri, "shell", "am", "start", "-a", "android.intent.action.VIEW",
           "-d", f"http://127.0.0.1:{PORT}/usb",
           "--es", "com.android.browser.application_id", "telefon.deck"]  # aynı sekmeyi kullan
