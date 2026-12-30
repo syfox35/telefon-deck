@@ -32,7 +32,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 # Otomatik güncelleme: İndirilenler klasörüne sürüm numarası daha büyük bir telefon_deck
 # dosyası gelirse program onu kendi yerine kurup yeniden başlar.
-SURUM = 202612301310  # her yeni sürümde bu sayıyı büyüt
+SURUM = 202612301315  # her yeni sürümde bu sayıyı büyüt
 
 # Yeni sürümler internetten buradan alınır (GitHub). Boş bırakılırsa bakılmaz.
 GUNCELLEME_ADRESI = "https://raw.githubusercontent.com/syfox35/telefon-deck/main/telefon_deck.py"
@@ -323,6 +323,9 @@ SAYFA = """<!doctype html>
   body.duzen #tuslar .tus, body.duzen #eylemler .tus { outline: 2px dashed #ffffffaa; outline-offset: -4px; }
   body.duzen #tuslar .tus.secili, body.duzen #eylemler .tus.secili { outline: 4px solid #fff;
       transform: scale(.93); }
+
+  #perde { position: fixed; inset: 0; z-index: 9; width: 100%; background: #14161bf2; font-size: 22px;
+      font-weight: 700; }
 
   @media (orientation: landscape) {
     main { grid-template-columns: minmax(0, 1fr) minmax(268px, 40%);
@@ -793,10 +796,14 @@ function tamYazi() {
   tam.textContent = document.fullscreenElement || document.webkitFullscreenElement ? "Küçült" : "Tam ekran";
 }
 document.addEventListener("fullscreenchange", tamYazi);
-if (location.pathname === "/usb" && tamIste) {
-  document.addEventListener("click", function (olay) {
-    if (olay.target !== tam && !document.fullscreenElement) tamIste.call(kok);
-  }, { once: true });
+if (location.pathname === "/usb" && tamIste && !document.fullscreenElement) {
+  // Bütün ekranı kaplar: ilk dokunuş (bilgisayarın yaptığı dahil) hiçbir tuşa basmaz, sadece tam ekran yapar
+  const perde = document.createElement("button");
+  perde.id = "perde";
+  perde.textContent = "Tam ekran için dokun";
+  perde.addEventListener("click", function () { tamIste.call(kok); perde.remove(); });
+  document.body.appendChild(perde);
+  fetch("/hazir", { method: "POST", headers: { "X-Deck": "1" } }).catch(function () {});
 }
 document.addEventListener("webkitfullscreenchange", tamYazi);
 
@@ -1841,17 +1848,45 @@ def usb_cihazlari(adb):
     return hazir, bekleyen
 
 
+TELEFON_HAZIR = threading.Event()  # telefondaki sayfa "dokunabilirsin" deyince kurulur
+SAYFA_BEKLEME = 20  # saniye
+
+IZIN_UYARISI = ("Telefon dokunmaya izin vermiyor. Geliştirici seçeneklerinde "
+                "'USB hata ayıklama (Güvenlik ayarları)' seçeneğini aç.")
+
+
+def telefona_dokun(adb, seri, *komut):
+    """Telefona tuş ya da dokunma gönderir. İzin yoksa söyler ve False döner."""
+    kod, cikti = adb_calistir(adb, "-s", seri, "shell", "input", *komut)
+    if "SecurityException" in cikti or "INJECT_EVENTS" in cikti:
+        print(IZIN_UYARISI)
+        return False
+    return kod == 0
+
+
+def tam_ekran_yap(adb, seri):
+    if not TELEFON_HAZIR.wait(SAYFA_BEKLEME):
+        return  # sayfa hazır demeden dokunulmaz, yanlışlıkla bir tuşa basılmasın
+    time.sleep(0.8)
+    olcu = re.findall(r"(\d+)x(\d+)", adb_calistir(adb, "-s", seri, "shell", "wm", "size")[1])
+    if olcu:
+        # dik de yatay da olsa ekranın içinde kalan bir nokta
+        nokta = str(min(int(olcu[-1][0]), int(olcu[-1][1])) // 2)
+        telefona_dokun(adb, seri, "tap", nokta, nokta)
+
+
 def telefonda_ac(adb, seri):
-    """Kabloyu bağlantı yoluna çevirir, ekranı uyandırır ve deck'i açar."""
+    """Kabloyu bağlantı yoluna çevirir, ekranı uyandırır, deck'i tam ekran açar."""
     kod, cikti = adb_calistir(adb, "-s", seri, "reverse", f"tcp:{PORT}", f"tcp:{PORT}")
     if kod != 0:
         print("Kablo bağlantısı kurulamadı:", cikti.strip())
         return False
-    adb_calistir(adb, "-s", seri, "shell", "input", "keyevent", "224")  # ekranı aç
-    adb_calistir(adb, "-s", seri, "shell", "wm", "dismiss-keyguard")    # şifresiz kilidi geç
+    telefona_dokun(adb, seri, "keyevent", "224")  # ekranı aç
+    adb_calistir(adb, "-s", seri, "shell", "wm", "dismiss-keyguard")  # şifresiz kilidi geç
     ac = ["-s", seri, "shell", "am", "start", "-a", "android.intent.action.VIEW",
           "-d", f"http://127.0.0.1:{PORT}/usb",
           "--es", "com.android.browser.application_id", "telefon.deck"]  # aynı sekmeyi kullan
+    TELEFON_HAZIR.clear()
     # Önce Chrome'da aç: bazı telefon tarayıcıları internet yokken sayfayı hiç denemiyor
     kod, cikti = adb_calistir(adb, *ac, "-p", "com.android.chrome")
     if kod != 0 or "Error" in cikti:
@@ -1860,6 +1895,7 @@ def telefonda_ac(adb, seri):
         print("Telefonda tarayıcı açılamadı:", cikti.strip())
         return False
     print("Telefon kabloyla bağlandı, deck açıldı.")
+    tam_ekran_yap(adb, seri)
     return True
 
 
@@ -2379,7 +2415,8 @@ Bilgisayarda `telefon_deck.py` çalışır, telefon tarayıcıdan bağlanır.
 ## Açma ve bağlanma
 - `telefon_deck.py` dosyasına çift tıkla.
 - Wi-Fi: pencerede yazan adresi telefona yaz (port 8765).
-- Kablo: telefonda USB hata ayıklama açık olsun; program sayfayı kendisi açar.
+- Kablo: telefonda USB hata ayıklama ve 'USB hata ayıklama (Güvenlik ayarları)' açık olsun, ekran kilidi 'Yok'.
+  Program telefonun ekranını açar, deck'i açar ve tam ekran yapar.
 - Telefon Wi-Fi'den bağlanamazsa `izin_ver.bat` dosyasını bir kez çalıştır.
 - Bilgisayar açılınca deck kendiliğinden başlar. Klasörü taşırsan yeni yerinden bir kez çalıştır.
 
@@ -2512,6 +2549,10 @@ class Istek(BaseHTTPRequestHandler):
             # yeni sürüm açılırken eskisi kendini kapatır
             self.yanit(200, "kapanıyor")
             return threading.Thread(target=self.server.shutdown).start()
+        if self.path == "/hazir":
+            if self.client_address[0] == "127.0.0.1":  # sadece kabloyla bağlı telefon
+                TELEFON_HAZIR.set()
+            return self.yanit(200, "ok")
         if self.path == "/duzen":
             boy = self.headers.get("Content-Length", "")
             if not boy.isdecimal() or int(boy) > 10_000:
