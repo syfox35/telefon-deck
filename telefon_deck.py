@@ -32,7 +32,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 # Otomatik güncelleme: İndirilenler klasörüne sürüm numarası daha büyük bir telefon_deck
 # dosyası gelirse program onu kendi yerine kurup yeniden başlar.
-SURUM = 202612301315  # her yeni sürümde bu sayıyı büyüt
+SURUM = 202612301320  # her yeni sürümde bu sayıyı büyüt
 
 # Yeni sürümler internetten buradan alınır (GitHub). Boş bırakılırsa bakılmaz.
 GUNCELLEME_ADRESI = "https://raw.githubusercontent.com/syfox35/telefon-deck/main/telefon_deck.py"
@@ -801,12 +801,17 @@ if (location.pathname === "/usb" && tamIste && !document.fullscreenElement) {
   const perde = document.createElement("button");
   perde.id = "perde";
   perde.textContent = "Tam ekran için dokun";
-  perde.addEventListener("click", function () { tamIste.call(kok); perde.remove(); });
+  const hazirim = function () {
+    fetch("/hazir", { method: "POST", headers: { "X-Deck": "1" } }).catch(function () {});
+  };
+  const tekrar = setInterval(hazirim, 1500);
+  perde.addEventListener("click", function () { clearInterval(tekrar); tamIste.call(kok); perde.remove(); });
   document.body.appendChild(perde);
-  fetch("/hazir", { method: "POST", headers: { "X-Deck": "1" } }).catch(function () {});
+  hazirim();
 }
 document.addEventListener("webkitfullscreenchange", tamYazi);
 
+if (location.pathname === "/kiosk") tam.hidden = true;
 document.getElementById("baglanti").textContent =
   location.hostname === "127.0.0.1" || location.hostname === "localhost" ? "Kablo" : "Wi-Fi";
 saat();
@@ -1850,6 +1855,8 @@ def usb_cihazlari(adb):
 
 TELEFON_HAZIR = threading.Event()  # telefondaki sayfa "dokunabilirsin" deyince kurulur
 SAYFA_BEKLEME = 20  # saniye
+PERDE_KONTROL = 3
+KIOSK = "de.ozerov.fully"  # Fully Kiosk Browser: kuruluysa deck dokunmadan tam ekran açılır
 
 IZIN_UYARISI = ("Telefon dokunmaya izin vermiyor. Geliştirici seçeneklerinde "
                 "'USB hata ayıklama (Güvenlik ayarları)' seçeneğini aç.")
@@ -1872,7 +1879,13 @@ def tam_ekran_yap(adb, seri):
     if olcu:
         # dik de yatay da olsa ekranın içinde kalan bir nokta
         nokta = str(min(int(olcu[-1][0]), int(olcu[-1][1])) // 2)
-        telefona_dokun(adb, seri, "tap", nokta, nokta)
+        for deneme in range(2):
+            TELEFON_HAZIR.clear()
+            if not telefona_dokun(adb, seri, "tap", nokta, nokta):
+                return
+            if not TELEFON_HAZIR.wait(PERDE_KONTROL):  # sayfa sustuysa tam ekran olmuştur
+                return
+        print("Otomatik dokunma işe yaramadı, telefonda ekrana bir kez dokun.")
 
 
 def telefonda_ac(adb, seri):
@@ -1883,6 +1896,13 @@ def telefonda_ac(adb, seri):
         return False
     telefona_dokun(adb, seri, "keyevent", "224")  # ekranı aç
     adb_calistir(adb, "-s", seri, "shell", "wm", "dismiss-keyguard")  # şifresiz kilidi geç
+    if "package:" in adb_calistir(adb, "-s", seri, "shell", "pm", "path", KIOSK)[1]:
+        kod, cikti = adb_calistir(adb, "-s", seri, "shell", "am", "start", "-a", "android.intent.action.VIEW",
+                                  "-d", f"http://127.0.0.1:{PORT}/kiosk", "-p", KIOSK)
+        if kod == 0 and "Error" not in cikti:
+            print("Telefon kabloyla bağlandı, deck Fully Kiosk'ta açıldı.")
+            return True
+        print("Fully Kiosk açılamadı, tarayıcı deneniyor:", cikti.strip())
     ac = ["-s", seri, "shell", "am", "start", "-a", "android.intent.action.VIEW",
           "-d", f"http://127.0.0.1:{PORT}/usb",
           "--es", "com.android.browser.application_id", "telefon.deck"]  # aynı sekmeyi kullan
@@ -2417,6 +2437,7 @@ Bilgisayarda `telefon_deck.py` çalışır, telefon tarayıcıdan bağlanır.
 - Wi-Fi: pencerede yazan adresi telefona yaz (port 8765).
 - Kablo: telefonda USB hata ayıklama ve 'USB hata ayıklama (Güvenlik ayarları)' açık olsun, ekran kilidi 'Yok'.
   Program telefonun ekranını açar, deck'i açar ve tam ekran yapar.
+- Telefonda Fully Kiosk Browser kuruluysa deck onda açılır. Start URL: http://127.0.0.1:8765/kiosk
 - Telefon Wi-Fi'den bağlanamazsa `izin_ver.bat` dosyasını bir kez çalıştır.
 - Bilgisayar açılınca deck kendiliğinden başlar. Klasörü taşırsan yeni yerinden bir kez çalıştır.
 
@@ -2500,7 +2521,7 @@ class Istek(BaseHTTPRequestHandler):
         self.wfile.write(veri)
 
     def do_GET(self):
-        if self.path in ("/", "/usb"):
+        if self.path in ("/", "/usb", "/kiosk"):
             self.yanit(200, sayfa(), "text/html")
         elif self.path.startswith("/kapak/") and self.path[7:].isdecimal() and int(self.path[7:]) in KAPAK_RESIMLERI:
             self.yanit(200, KAPAK_RESIMLERI[int(self.path[7:])], "image/jpeg")
