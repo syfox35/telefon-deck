@@ -1,4 +1,4 @@
-# Telefon Deck 4.2.1
+# Telefon Deck 4.2.2
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -33,3 +33,5 @@ Mikserde uygulama simgesine dokunarak o uygulamayı sustur veya sesini geri aç.
 Müzik sayfasında Söz düğmesiyle LRC dosyası seçebilir veya düz metin yapıştırıp kaydedebilirsin. Sözler telefondaki tarayıcıda parça ve sanatçı adına göre saklanır. Zaman etiketli satırlar parça ilerledikçe değişir. Düz metni parmağınla kaydırabilirsin. Artı düğmesi kayıtlı sözleri değiştirir.
 
 USB bağlantısında otomatik dokunma kısıtlıysa telefonun kilidini açıp ekrandaki tam ekran düğmesine dokun. Güncelleme denetimi açılıştan 60 saniye sonra başlar.
+
+4.2.2 ile uygulama paketi başlatıcıyı da içerir. Deck açıkken güncelleme alınır. Yazılabilir uygulama klasöründe baslat.py doğrulama sonrası otomatik değiştirilir ve önceki dosya baslat.py.bak olarak saklanır. Yeni başlatıcı bir sonraki açılışta devreye girer. Aynı telefon-deck.cmd dosyasını kullanabilirsin.
