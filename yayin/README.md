@@ -10,4 +10,4 @@ Başlatıcı ilk çalışmada kendi klasörünü, Masaüstü, Belgeler, İndiril
 
 Açıkken ilk 60 saniyeden sonra her dakika main dalındaki yayin/surum.json kontrol edilir. Yayın yetkisi bu depoya yazabilen kişilerdedir. Güven modeli GitHub HTTPS ve depo erişimidir. SHA-256 paket bütünlüğünü denetler. Ayrı imza yoktur. Sürüm yükselirken Deck yeniden başlar. Başlatma başarısız olursa önceki pakete döner.
 
-Yayıncı telefon_deck.py içindeki SURUM sayısını artırır. deck.zip kökünde yalnız telefon_deck.py, erisim.py ve arayuz.py bulunur. surum.json içindeki version ve sha256 alanlarını yeni paketle aynı commit içinde günceller. Başlatıcının kendisi ayrı dağıtılır. Telefon_Deck.zip ve telefon.deck eski 3.2 kurulumuna aittir.
+Yayıncı telefon_deck.py içindeki SURUM sayısını artırır. deck.zip kökünde yalnız telefon_deck.py, erisim.py ve arayuz.py bulunur. surum.json içindeki version ve sha256 alanlarını yeni paketle aynı commit içinde günceller. Başlatıcının kendisi ayrı dağıtılır.
