@@ -32,7 +32,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 # Otomatik güncelleme: İndirilenler klasörüne sürüm numarası daha büyük bir telefon_deck
 # dosyası gelirse program onu kendi yerine kurup yeniden başlar.
-SURUM = 202612301335  # her yeni sürümde bu sayıyı büyüt
+SURUM = 202612302346  # her yeni sürümde bu sayıyı büyüt
 
 # Yeni sürümler internetten buradan alınır (GitHub). Boş bırakılırsa bakılmaz.
 GUNCELLEME_ADRESI = "https://raw.githubusercontent.com/syfox35/telefon-deck/main/telefon_deck.py"
@@ -238,20 +238,46 @@ SAYFA = """<!doctype html>
   #medya .tus svg { width: 52%; height: 52%; fill: currentColor; stroke: none; filter: none; }
   #calan.durdu #medya .dur, #calan:not(.durdu) #medya .cal { display: none; }
 
-  #mac { flex: 2 1 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column;
-         justify-content: space-evenly; background: #1b1e25; border-radius: 18px; padding: 6px 10px;
-         container-type: size; text-align: center; font-variant-numeric: tabular-nums; }
-  .macust { display: flex; justify-content: space-between; color: #9aa1b1; font-size: 15px; padding: 0 6px; }
+  /* CS2 maç ekranı: arka planda Steam'in indirdiği oyun görseli */
+  #mac { position: relative; flex: 2 1 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column;
+         gap: 5px; padding: 7px 10px 11px; border-radius: 14px; container-type: size; text-align: center;
+         font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 2px #e0a83c80;
+         background: linear-gradient(#0c0f15b8, #0c0f15ee), var(--cs2resim, none) center / cover, #171b23; }
+  #mac::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px;
+         background: repeating-linear-gradient(-45deg, #e0a83c 0 8px, #16181d 8px 16px); }
+  .csust { display: flex; align-items: center; gap: 7px; font-size: 15px; white-space: nowrap; }
+  .csust img { width: 22px; height: 22px; border-radius: 4px; }
+  .csust > span { margin-left: auto; color: #f0b94a; font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+  #bomba { position: absolute; left: 0; right: 0; top: 0; z-index: 1; padding: 7px; font-size: 17px; font-weight: 700;
+         background: #d3302a; color: #fff; animation: yanson .8s ease-in-out infinite alternate; }
+  #bomba.cozuldu { background: #2f7fc4; animation: none; }
+  @keyframes yanson { from { opacity: 1; } to { opacity: .6; } }
   .skor, .kad { display: grid; }
-  .skor { grid-template-columns: 1fr 1fr; }
-  .kad { grid-template-columns: repeat(3, 1fr); }
-  .skor b { display: block; font-size: min(30cqh, 22cqw, 90px); line-height: 1; }
-  .kad b { display: block; font-size: min(17cqh, 13cqw, 52px); line-height: 1.1; }
-  .skor span, .kad span { color: #9aa1b1; font-size: 14px; }
-  .skor div:first-child b { color: #46d68a; }
-  .skor div:last-child b { color: #ff5a4f; }
+  .skor { flex: 1; min-height: 0; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .ct { --takim: #7db8ee; --soluk: #3f7fc055; }
+  .te { --takim: #f0b94a; --soluk: #c8861f55; }
+  .takim { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0;
+         background: linear-gradient(90deg, var(--soluk), transparent); border-left: 5px solid var(--takim);
+         clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
+  .takim.sag { background: linear-gradient(270deg, var(--soluk), transparent); border-left: 0;
+         border-right: 5px solid var(--takim); clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%); }
+  .takim b { font-size: min(27cqh, 20cqw, 86px); line-height: 1; color: var(--takim); }
+  .takim span { font-size: 13px; color: #d3d8e2; line-height: 1.2; }
+  .kad { grid-template-columns: repeat(4, 1fr); }
+  .kad b { display: block; font-size: min(14cqh, 8cqw, 32px); line-height: 1.1; }
+  .kad span { color: #aab1c0; font-size: 12px; }
+  #para { color: #7ee08a; }
+  #canlar { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; line-height: 1; }
+  #canlar .cizgi { height: 9px; border-radius: 2px; }
+  #canbar { background: #46d68a; }
+  /* maçtayken bütün ekran CS2 havasında */
+  body.cs2 { background: transparent; }
+  body.cs2::before { content: ""; position: fixed; inset: -20px; z-index: -1;
+         background: linear-gradient(#0d0f14c0, #0d0f14e0), var(--cs2resim, none) center / cover,
+         linear-gradient(135deg, #3a2a0e, #14161b 60%); filter: blur(7px); }
+  body.cs2 .olcum { background: #14171fcc; }
+  body.cs2 #eylemler .tus, body.cs2 .olcum { box-shadow: inset 0 0 0 1px #e0a83c66; }
 
-  /* ses: tamamı dokunulabilen kalın çubuk */
   #sesbolumu { position: relative; --y: 46px; --dolgu: #c4740f; }
   #sesbolumu > svg, #sesyazi { position: absolute; top: 50%; transform: translateY(-50%);
       pointer-events: none; filter: drop-shadow(0 1px 2px #000b); }
@@ -393,8 +419,11 @@ SAYFA = """<!doctype html>
     .olcum .yuk { display: none; }
   }
   @media (max-height: 660px) {
-    .macust, .skor span, .kad span { font-size: 11px; }
-    #mac { padding: 3px 8px; }
+    .takim span, .kad span { font-size: 10px; }
+    .csust { font-size: 12px; }
+    .csust img { width: 17px; height: 17px; }
+    #canlar { font-size: 10px; }
+    #mac { padding: 4px 8px 9px; gap: 3px; }
   }
   @media (orientation: landscape) and (max-height: 330px) {
     #saat { font-size: 22px; }
@@ -418,7 +447,7 @@ SAYFA = """<!doctype html>
     .olcum .yuk { font-size: 11px; }
     #sag { gap: 5px; }
   }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
@@ -426,16 +455,20 @@ SAYFA = """<!doctype html>
   <header><div class="zaman"><span id="saat"></span><span id="tarih"></span></div><span id="baglanti"></span><button id="macdugme" hidden>Tuşlar</button><button id="tam">Tam ekran</button></header>
   <div id="sol">
     <div id="mac" hidden>
-      <div class="macust"><span id="harita"></span><span id="tur"></span></div>
+      <div class="csust"><img id="csikon" alt="" hidden><b>Counter-Strike 2</b>
+        <span><span id="harita"></span> <span id="tur"></span></span></div>
+      <div id="bomba" role="status" hidden></div>
       <div class="skor">
-        <div><b id="biz">0</b><span id="bizad">Biz</span></div>
-        <div><b id="rakip">0</b><span id="rakipad">Rakip</span></div>
+        <div class="takim ct" id="bizkutu"><b id="biz">0</b><span id="bizad">Biz</span></div>
+        <div class="takim sag te" id="rakipkutu"><b id="rakip">0</b><span id="rakipad">Rakip</span></div>
       </div>
       <div class="kad">
         <div><b id="oldurme">0</b><span>Öldürme</span></div>
         <div><b id="asist">0</b><span>Asist</span></div>
         <div><b id="olum">0</b><span>Ölüm</span></div>
+        <div><b id="para">–</b><span>Para</span></div>
       </div>
+      <div id="canlar" hidden><span id="canyazi"></span><div class="cizgi"><i id="canbar"></i></div><span id="zirhyazi"></span></div>
     </div>
     <div id="tuslar">__BUTONLAR__</div>
     <div id="eylemler">__EYLEMLER__</div>
@@ -849,10 +882,20 @@ let macVar = false, panelIstendi = true;
 function panelCiz() {
   document.getElementById("mac").hidden = !(macVar && panelIstendi);
   document.getElementById("tuslar").hidden = macVar && panelIstendi;
+  document.body.classList.toggle("cs2", macVar && panelIstendi);
   macDugme.hidden = !macVar;
   document.getElementById("baglanti").hidden = macVar;
   macDugme.textContent = panelIstendi ? "Tuşlar" : "Maç";
 }
+// oyun görseli ve simgesi senin bilgisayarındaki Steam'den gelir
+(function () {
+  const tus = document.querySelector('[data-ad="cs2"]');
+  if (!tus) return;
+  document.body.style.setProperty("--cs2resim", "url(/arka/" + tus.dataset.no + ")");
+  const ikon = document.getElementById("csikon");
+  ikon.onload = function () { ikon.hidden = false; };
+  ikon.src = "/simge/" + tus.dataset.no;
+})();
 macDugme.addEventListener("click", function () { panelIstendi = !panelIstendi; panelCiz(); });
 function macGoster(m) {
   if (!!m !== macVar) { macVar = !!m; panelIstendi = !duzen; panelCiz(); }
@@ -861,10 +904,27 @@ function macGoster(m) {
   const bizT = m.takim === "T";
   yaz("harita", m.harita);
   yaz("tur", m.bitti ? "Maç bitti" : "Tur " + m.tur);
+  document.getElementById("bizkutu").className = "takim " + (bizT ? "te" : "ct");
+  document.getElementById("rakipkutu").className = "takim sag " + (bizT ? "ct" : "te");
   yaz("biz", bizT ? m.t : m.ct);
   yaz("rakip", bizT ? m.ct : m.t);
-  yaz("bizad", biliniyor ? "Biz" : "CT");
-  yaz("rakipad", biliniyor ? "Rakip" : "T");
+  yaz("bizad", biliniyor ? "Biz (" + m.takim + ")" : "CT");
+  yaz("rakipad", biliniyor ? "Rakip (" + (bizT ? "CT" : "T") + ")" : "T");
+  yaz("para", m.para === null || m.para === undefined ? "–" : "$" + m.para);
+  const canVar = typeof m.can === "number";
+  document.getElementById("canlar").hidden = !canVar;
+  if (canVar) {
+    yaz("canyazi", m.can > 0 ? "Can " + m.can : "Öldün");
+    yaz("zirhyazi", "Zırh " + (m.zirh || 0));
+    const bar = document.getElementById("canbar");
+    bar.style.width = m.can + "%";
+    bar.style.background = m.can > 50 ? "#46d68a" : m.can > 20 ? "#f0b94a" : "#ff5a4f";
+  }
+  const bomba = document.getElementById("bomba");
+  const bombaYazi = { planted: "Bomba kuruldu", defused: "Bomba imha edildi", exploded: "Bomba patladı" }[m.bomba];
+  bomba.hidden = !bombaYazi;
+  bomba.textContent = bombaYazi || "";
+  bomba.className = m.bomba === "defused" ? "cozuldu" : "";
   for (const ad of ["oldurme", "asist", "olum"]) yaz(ad, m[ad] === null ? "–" : m[ad]);
 }
 
@@ -2307,8 +2367,10 @@ def cs2_isle(veri):
         "tur": harita.get("round", 0) + (0 if harita.get("phase") == "gameover" else 1),
         "bitti": harita.get("phase") == "gameover",
     }
-    for alan in ("takim", "oldurme", "asist", "olum"):
+    for alan in ("takim", "oldurme", "asist", "olum", "can", "zirh", "para"):
         mac[alan] = eski.get(alan)
+    el = veri.get("round") or {}
+    mac["bomba"] = el.get("bomb")  # planted / defused / exploded
     oyuncu = veri.get("player", {})
     # Ölünce "player" izlenen kişiye geçer: sadece kendi bilgilerini al
     if oyuncu.get("steamid") and oyuncu.get("steamid") == veri.get("provider", {}).get("steamid"):
@@ -2318,6 +2380,13 @@ def cs2_isle(veri):
             mac["oldurme"] = istatistik.get("kills")
             mac["asist"] = istatistik.get("assists")
             mac["olum"] = istatistik.get("deaths")
+        durum = oyuncu.get("state")
+        if durum:
+            mac["can"] = durum.get("health")
+            mac["zirh"] = durum.get("armor")
+            mac["para"] = durum.get("money")
+    elif oyuncu.get("steamid") and mac["can"] is not None:
+        mac["can"], mac["zirh"] = 0, 0  # öldün, başkasını izliyorsun
     _cs2["mac"] = mac
 
 
@@ -2357,6 +2426,8 @@ def cs2_kur():
         "map" "1"
         "player_id" "1"
         "player_match_stats" "1"
+        "player_state" "1"
+        "round" "1"
     }}
 }}
 '''
@@ -2692,6 +2763,10 @@ Bilgisayarda `telefon_deck.py` çalışır, telefon tarayıcıdan bağlanır.
 ## Tuşları düzenleme
 - Telefonda bir tuşa basılı tut: iki tuşa dokunup yerlerini değiştir, gizle ya da geri getir.
 - Düzen `tus_duzeni.json` dosyasında saklanır.
+
+## CS2 maç ekranı
+- Skor, takım rengi, öldürme/asist/ölüm, para, can, zırh ve bomba uyarısı.
+- Ayar dosyası değişirse CS2'yi bir kez kapatıp açmak gerekir.
 
 ## Kendi görsellerin
 - `gorseller` klasörüne `cs2.png` (logo) ya da `cs2_arka.jpg` (arka plan) gibi resim koy.
