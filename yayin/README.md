@@ -1,4 +1,4 @@
-# Telefon Deck 4.0.1
+# Telefon Deck 4.1
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -21,3 +21,7 @@ Aynı profilde iki ayrı monitörde normal Brave penceresi aç. İstediğin sekm
 ## Sayfalar
 
 Deck ana ekrandır. Sağa kaydırarak Performans, sola kaydırarak Müzik sayfasını aç. Üstteki üç simgeyle doğrudan sayfa seçebilirsin. Performans grafikleri sayfanın açık kaldığı son 60 saniyeyi gösterir. Veri bulunmayan aralıklarda çizgi kesilir. Ses, sarma, düzenleme, galeri ve maç kontrolleri kaydırmadan bağımsızdır.
+
+## Ses mikseri
+
+Üst çubuktaki sürgü simgesi veya CS2 panelindeki Mikser düğmesi ses kanallarını açar. Discord, Brave ve Spotify sabittir. Oyunlar ve diğer uygulamalar Windows ses oturumu oluşturduklarında listelenir. Aynı uygulamanın farklı çıkışlardaki oturumları tek sürgüyle değişir. Brave sekmeleri ve tarayıcıdaki medya Brave kanalını paylaşır.
