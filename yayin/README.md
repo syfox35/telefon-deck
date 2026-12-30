@@ -1,4 +1,4 @@
-# Telefon Deck 3.7
+# Telefon Deck 3.8
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -11,3 +11,9 @@ Başlatıcı ilk çalışmada kendi klasörünü, Masaüstü, Belgeler, İndiril
 Açıkken ilk 60 saniyeden sonra her dakika main dalındaki yayin/surum.json kontrol edilir. Yayın yetkisi bu depoya yazabilen kişilerdedir. Güven modeli GitHub HTTPS ve depo erişimidir. SHA-256 paket bütünlüğünü denetler. Ayrı imza yoktur. Sürüm yükselirken Deck yeniden başlar. Başlatma başarısız olursa önceki pakete döner.
 
 Yayıncı telefon_deck.py içindeki SURUM sayısını artırır. deck.zip kökünde yalnız telefon_deck.py, erisim.py ve arayuz.py bulunur. surum.json içindeki version ve sha256 alanlarını yeni paketle aynı commit içinde günceller. Başlatıcının kendisi ayrı dağıtılır.
+
+## Brave sekmesini taşı
+
+Deck 3.8 açıldıktan sonra Brave'de brave://extensions adresini aç. Geliştirici modunu etkinleştir. Paketlenmemiş öğe yükle ile %LOCALAPPDATA%\TelefonDeck\Otomatik\BraveSekme klasörünü seç. Bu klasör bilgisayarına özel bağlantı bilgisi içerir, paylaşma.
+
+Aynı profilde iki ayrı monitörde normal Brave penceresi aç. İstediğin sekmeyi öne getir ve telefonda Sekme taşı tuşuna dokun. Diğer monitörde tek bir açık hedef pencere olmalı. Sol tuş tüm pencereyi taşır.
