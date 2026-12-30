@@ -1,8 +1,8 @@
 # Telefon Deck 3.3
 
-[TelefonDeck.cmd indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/TelefonDeck.cmd)
+[Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
-Windows'ta Python 3.10 veya üstü ve çalışan python komutu gerekir. Eski Deck'i kapat. Telefonu USB ile bağla ve TelefonDeck.cmd dosyasına çift tıkla. USB hata ayıklamayı kendi bilgisayarın için onayla. CS2 için oyunu daha sonra aç. Wi-Fi seçeneği için komut satırında TelefonDeck.cmd --wifi kullan.
+Windows ve Python 3.10+ gerekir. Eski Deck'i kapat. ZIP dosyasına sağ tıklayıp **Tümünü Ayıkla** seç. Çıkan klasörde **telefon-deck.cmd** dosyasına çift tıkla. Uygulama dosyaları yanındaki uygulama klasöründedir. USB hata ayıklamayı kendi bilgisayarın için onayla. CS2 için oyunu daha sonra aç. Wi-Fi için telefon-deck.cmd --wifi kullan.
 
 Başlatıcı ilk çalışmada kendi klasörünü, Masaüstü, Belgeler, İndirilenler ve kullanıcı klasöründeki Deck dizinlerini üç seviye tarar. telefon_deck.py yanında bulduğu en yeni geçerli tus_duzeni.json dosyasını %LOCALAPPDATA%/TelefonDeck/Otomatik içine kopyalar. PATH'te veya uygulamanın kendi klasöründe ADB yoksa Google Android platform-tools paketinden ADB kurar.
 
