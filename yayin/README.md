@@ -1,13 +1,13 @@
-# Telefon Deck 3.2
+# Telefon Deck 3.3
 
-[Windows paketini indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/Telefon_Deck.zip)
+[TelefonDeck.cmd indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/TelefonDeck.cmd)
 
-ZIP'i ayrı klasöre çıkar. Eski Deck'i kapat. Önceki klasörden platform-tools, tus_duzeni.json ve varsa gorseller klasörünü kopyala. Python 3.10+ gerekir.
+Windows'ta Python 3.10 veya üstü ve çalışan python komutu gerekir. Eski Deck'i kapat. Telefonu USB ile bağla ve TelefonDeck.cmd dosyasına çift tıkla. USB hata ayıklamayı kendi bilgisayarın için onayla. CS2 için oyunu daha sonra aç. Wi-Fi seçeneği için komut satırında TelefonDeck.cmd --wifi kullan.
 
-USB ve CS2 için oyundan önce BASLAT.bat çalıştır. Wi-Fi için kurulum.bat ardından wifi_cs2.bat kullan.
+Başlatıcı ilk çalışmada kendi klasörünü, Masaüstü, Belgeler, İndirilenler ve kullanıcı klasöründeki Deck dizinlerini üç seviye tarar. telefon_deck.py yanında bulduğu en yeni geçerli tus_duzeni.json dosyasını %LOCALAPPDATA%/TelefonDeck/Otomatik içine kopyalar. PATH'te veya uygulamanın kendi klasöründe ADB yoksa Google Android platform-tools paketinden ADB kurar.
 
-Paket 3.1 tabanıyla açılır. Yaklaşık 60 saniye sonra ilk imzalı güncelleme 3.2'ye geçirir. Yeniden başlarken Wi-Fi eşleşmesi yenilenir. Güncelleyici açık kaldığı sürece her dakika bu dizindeki telefon.deck paketini denetler.
+## Güncellemeler
 
-## Kişisel yayın
+Açıkken ilk 60 saniyeden sonra her dakika main dalındaki yayin/surum.json kontrol edilir. Yayın yetkisi bu depoya yazabilen kişilerdedir. Güven modeli GitHub HTTPS ve depo erişimidir. SHA-256 paket bütünlüğünü denetler. Ayrı imza yoktur. Sürüm yükselirken Deck yeniden başlar. Başlatma başarısız olursa önceki pakete döner.
 
-İlk geçiş için doğrulama anahtarı başlatıcıya gömülüdür. Sonraki sürümler için kurulumun oluşturduğu yerel anahtar geçerlidir. Aynı Windows hesabında üç Python kaynağını güncelle, SURUM değerini 202612310019 üstüne çıkar ve imzala.bat çalıştır. Yalnız oluşan telefon.deck dosyasını bu dizinde yayımla. Yerel özel anahtarı gizli tut. Başlatıcı ve BAT dosyaları bu güncellemenin kapsamı dışındadır.
+Yayıncı telefon_deck.py içindeki SURUM sayısını artırır. deck.zip kökünde yalnız telefon_deck.py, erisim.py ve arayuz.py bulunur. surum.json içindeki version ve sha256 alanlarını yeni paketle aynı commit içinde günceller. Başlatıcının kendisi ayrı dağıtılır. Telefon_Deck.zip ve telefon.deck eski 3.2 kurulumuna aittir.
