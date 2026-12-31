@@ -1,4 +1,4 @@
-# Telefon Deck 4.3.5
+# Telefon Deck 4.3.6
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -64,3 +64,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.3.4 ile bellek kartında modül sayısı, kapasite ve Windows’un bildirdiği yapılandırılmış hız gösterilir. Model kodları için karta dokun.
 
 4.3.5 ile ses mikserine renkli sürgüler ve her uygulama için ayrı bir sessize alma düğmesi eklendi. Varsayılan Spotify profilinde oynatma kontrolleri üstte, Sözler ve Ses mikseri altta yer alır. Özel tuş dizilimleri korunur.
+
+4.3.6 ile ana ekran, performans, mikser ve müzik sayfaları farklı renkler kullanır. Spotify masaüstünde bir şarkı çalarken müzik ekranında ve varsayılan Spotify profilinde Beğen ve Karıştır düğmeleri bulunur. Beğen düğmesi yalnızca eşleşen parçayı Beğenilen Şarkılar’a ekler. Oynatıcıya erişilemiyorsa Spotify penceresini açıp yeniden dene.
