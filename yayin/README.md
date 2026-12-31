@@ -1,4 +1,4 @@
-# Telefon Deck 4.3.10
+# Telefon Deck 4.3.11
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -74,3 +74,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.3.9 Spotify beğeni durumunu belirsiz olduğunda Beğenilen Şarkılar kutusundan kontrol eder. Bu sırada Spotify liste menüsü kısa süre görünebilir. Okuma sırasında gelen dokunuş bir kez işlenir. Parça değişirse bekleyen dokunuş iptal edilir.
 
 4.3.10 Spotify masaüstünde yalnızca ExpandCollapse destekleyen beğeni düğmelerini de çalıştırır.
+
+4.3.11 Beğeni düğmesi görünürken Spotify durumu yaklaşık üç saniyede bir okunur. Düğme değişince veya Spotify liste menüsü kapandığında Beğenilen Şarkılar seçimi yeniden doğrulanır. Kontrol sırasında menü kısa süre görünebilir.
