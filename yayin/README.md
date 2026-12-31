@@ -1,4 +1,4 @@
-# Telefon Deck 4.3.13
+# Telefon Deck 4.3.14
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -80,3 +80,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.3.12 Otomatik Spotify kontrolleri yalnızca okur. Menü açılmaz. Durum bilinmiyorsa Beğeni yazılır.
 
 4.3.13 Spotify kesin beğeni bilgisi sunmadığında listeye ekli parçalar yeşil kalple Beğenildi gösterilir. Bu gösterim başka listelerdeki parçaları da kapsayabilir.
+
+4.3.14 Spotify ekranında albüm kapağı büyütüldü, oynatma kontrolleri ve beğeni düğmesi yenilendi.
