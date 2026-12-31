@@ -1,4 +1,4 @@
-# Telefon Deck 4.3.1
+# Telefon Deck 4.3.2
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -56,3 +56,5 @@ Telefonda ⇄ Profiller veya etkin profil adına dokun. Yeni ile ad ver, öndeki
 Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklanır. Eşleşen istemcilere ön pencerenin uygulama adı iletilir. Pencere başlığı ve dosya yolu profiller için gönderilmez.
 
 4.3.1 ile profil tuşlarına renkli vektör simgeleri eklendi. Oynat ve duraklat simgesi etkin medya durumunu izler.
+
+4.3.2 ile Performans ekranında işlemci, ekran kartı, bellek ve anakart modelleri gösterilir. Küçük disk kartlarında doluluk, sıcaklık, okuma ve yazma hızları bulunur. Disk kartına dokunarak kapasite ve boş alanı, bellek kartına dokunarak modül kodlarını görebilirsin. Hızlar ve sıcaklıklar Libre web sunucusundan gelir. Windows kapasite bilgileri beş dakikada bir yenilenir.
