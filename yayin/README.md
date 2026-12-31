@@ -1,4 +1,4 @@
-# Telefon Deck 4.4.1
+# Telefon Deck 4.4.2
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -108,3 +108,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.4.0 Performans → Oyun ile RTSS ölçümleri, yerel ağ geçidi gecikmesi, son oturum raporu ve sıcaklık uyarıları açılır. RTSS otomatik başlatma bilgisayar başına isteğe bağlıdır. Deck bağlantı kesildiğinde karartılır. Ses mikseri → Discord ile mikrofon, sağırlaştırma ve ses kanalından ayrılma kontrollerine erişilir.
 
 4.4.1 Discord, oyun, rapor ve ayarlar panelleri yenilendi. Tanınan oyun öne geldiğinde oyun paneli oturum başına bir kez açılır. Ayarlar üzerinden kapatılabilir.
+
+4.4.2 Son raporda FPS düşüşü ayrıntıları, Performans ekranında kablosuz cihaz bilgileri eklendi.
