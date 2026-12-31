@@ -1,4 +1,4 @@
-# Telefon Deck 4.2.9
+# Telefon Deck 4.2.10
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -44,3 +44,5 @@ USB bağlantısında otomatik dokunma kısıtlıysa telefonun kilidini açıp ek
 4.2.7 ile ses ve medya panelinin yüklenmesi düzeltildi. USB ile otomatik açılış yalnızca Fully Kiosk Browser kullanır. Fully yanıt vermezse başka tarayıcı açılmaz.
 
 4.2.9 ile mikrofon göstergesi Discord masaüstü uygulamasının Sustur düğmesini Windows erişilebilirlik arayüzünden okur. Yeşil, Discord’da susturmanın kapalı olduğunu, kırmızı ise açık olduğunu gösterir. Düğme okunamazsa simge gri olur. Gösterge fiziksel mikrofon anahtarını veya Windows mikrofon ayarını izlemez. Ek kurulum gerekmez. Kısayol aynı kalır.
+
+4.2.10 sürümünde Discord küçültüldüğünde veya tepsiye gizlendiğinde ≈ işareti tahmini durumu gösterir. Deck, Scroll Lock basışlarını ve kendi mikrofon düğmesini son bilinen değere uygular. Scroll Lock ve Ctrl + Shift + F9 Discord’da susturma kısayolu olarak ayarlanmış olmalıdır. Tuş geçmişi kaydedilmez. Discord penceresi açıldığında gösterge yeniden eşitlenir. Başlangıçta okunan son değer eski olabilir. Gri soru işareti durumun bilinmediğini belirtir.
