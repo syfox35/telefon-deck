@@ -1,4 +1,4 @@
-# Telefon Deck 4.3.21
+# Telefon Deck 4.3.22
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -96,3 +96,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.3.20 Sekme düzenleri hazır tutulur. Geçiş animasyonu kaldırıldı, gölge filtreleri ve gereksiz çizimler azaltıldı.
 
 4.3.21 Ses mikserinde uygulama adından sağa kaydırarak Müzik, sola kaydırarak Performans ekranına geçebilirsiniz. Ses çubukları yalnızca sesi ayarlar.
+
+4.3.22 Performans ekranından sağa kaydırarak Ses Mikseri’ne geçebilirsiniz.
