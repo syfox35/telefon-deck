@@ -1,4 +1,4 @@
-# Telefon Deck 4.3.19
+# Telefon Deck 4.3.20
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -92,3 +92,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.3.18 Yatay YouTube ekranında geniş video kapağı, kanal adı, düz kırmızı süre çubuğu ve yeni oynatma tuşları kullanılır.
 
 4.3.19 Eski telefonlar için gizli grafik çizimleri ve yinelenen medya güncellemeleri azaltıldı. Kapak arka planları renk örnekleriyle oluşturuluyor.
+
+4.3.20 Sekme düzenleri hazır tutulur. Geçiş animasyonu kaldırıldı, gölge filtreleri ve gereksiz çizimler azaltıldı.
