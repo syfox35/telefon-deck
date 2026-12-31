@@ -1,4 +1,4 @@
-# Telefon Deck 4.2.2
+# Telefon Deck 4.2.3
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -35,3 +35,5 @@ Müzik sayfasında Söz düğmesiyle LRC dosyası seçebilir veya düz metin yap
 USB bağlantısında otomatik dokunma kısıtlıysa telefonun kilidini açıp ekrandaki tam ekran düğmesine dokun. Güncelleme denetimi açılıştan 60 saniye sonra başlar.
 
 4.2.2 ile uygulama paketi başlatıcıyı da içerir. Deck açıkken güncelleme alınır. Yazılabilir uygulama klasöründe baslat.py doğrulama sonrası otomatik değiştirilir ve önceki dosya baslat.py.bak olarak saklanır. Yeni başlatıcı bir sonraki açılışta devreye girer. Aynı telefon-deck.cmd dosyasını kullanabilirsin.
+
+4.2.3 ile Deck, Windows’ta Libre Hardware Monitor kuruluysa standart konumlarda arayıp küçültülmüş olarak açmayı dener. Taşınabilir sürüm için Libre açıkken Deck’i bir kez başlat. İşlem yolu okunabilirse Deck konumu hatırlar. Alternatif olarak LHM_EXE ortam değişkenine LibreHardwareMonitor.exe dosyasının tam yolunu yazabilirsin. Sıcaklıklar için Libre web sunucusunun 8085 portunda çalışması gerekir. Erişimi yalnızca yerel bilgisayarla sınırla.
