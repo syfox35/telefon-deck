@@ -1,4 +1,4 @@
-# Telefon Deck 4.3.23
+# Telefon Deck 4.3.24
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -100,3 +100,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.3.22 Performans ekranından sağa kaydırarak Ses Mikseri’ne geçebilirsiniz.
 
 4.3.23 Performans kartlarında CPU ve GPU frekansı, VRAM, boş RAM, son 60 saniyenin grafikleri ve zirve değerleri gösterilir. Ağ kartı en yoğun bağdaştırıcının trafiğini gösterir. Ayrıntılar için kartlara dokunun.
+
+4.3.24 Ses mikserine renkli ve çentikli sürgüler, belirgin sessiz düğmeleri ve kanal sayacı eklendi.
