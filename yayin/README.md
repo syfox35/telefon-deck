@@ -1,4 +1,4 @@
-# Telefon Deck 4.3.25
+# Telefon Deck 4.4.0
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -104,3 +104,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.3.24 Ses mikserine renkli ve çentikli sürgüler, belirgin sessiz düğmeleri ve kanal sayacı eklendi.
 
 4.3.25 Yatay ana ekranda uygulama tuşları, medya, ses ve sıcaklık göstergeleri yenilendi. Ses mikserinde Steam adı düzeltildi.
+
+4.4.0 Performans → Oyun ile RTSS ölçümleri, yerel ağ geçidi gecikmesi, son oturum raporu ve sıcaklık uyarıları açılır. RTSS otomatik başlatma bilgisayar başına isteğe bağlıdır. Deck bağlantı kesildiğinde karartılır. Ses mikseri → Discord ile mikrofon, sağırlaştırma ve ses kanalından ayrılma kontrollerine erişilir.
