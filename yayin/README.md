@@ -1,4 +1,4 @@
-# Telefon Deck 4.2.5
+# Telefon Deck 4.2.6
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -37,3 +37,6 @@ USB bağlantısında otomatik dokunma kısıtlıysa telefonun kilidini açıp ek
 4.2.2 ile uygulama paketi başlatıcıyı da içerir. Deck açıkken güncelleme alınır. Yazılabilir uygulama klasöründe baslat.py doğrulama sonrası otomatik değiştirilir ve önceki dosya baslat.py.bak olarak saklanır. Yeni başlatıcı bir sonraki açılışta devreye girer. Aynı telefon-deck.cmd dosyasını kullanabilirsin.
 
 4.2.5 ile Libre Hardware Monitor kendi Windows başlangıç ayarını kullanır. Deck Libre’yi başlatmaz ve dosya konumunu kaydetmez. Sensör verilerini önce 8085 portundan, ardından gerekirse Windows WMI üzerinden okur. Libre daha sonra açılırsa Deck verileri otomatik algılar. Performans ekranında sürüm ve bağlantı durumu görünür.
+
+
+4.2.6 ile ana ekranda uygulama logoları korunur ve büyütülür. Sekme taşı düğmesi sağ panelde ortalanır. Tuş ışıkları, sıcaklık göstergeleri ve kapak renklerine uyum sağlayan medya paneli yenilendi.
