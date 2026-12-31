@@ -1,4 +1,4 @@
-# Telefon Deck 4.4.3
+# Telefon Deck 4.4.4
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -112,3 +112,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.4.2 Son raporda FPS düşüşü ayrıntıları, Performans ekranında kablosuz cihaz bilgileri eklendi.
 
 4.4.3 Yatay Performans ekranında işlemci fanı ve çift fanlı ekran kartı Libre devir verilerine göre hareket eder.
+
+4.4.4 Fan çizimleri büyütüldü, GPU gövdesi ve CPU soğutucusu yenilendi.
