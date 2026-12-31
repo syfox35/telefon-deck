@@ -1,4 +1,4 @@
-# Telefon Deck 4.3.4
+# Telefon Deck 4.3.5
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -62,3 +62,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.3.3 ile performans kartlarının başlıkları model adlarını gösterir. Ekran kartı grafiği ve değerleri kırmızı renktedir. Aynı bellek modülleri adetleriyle birlikte gösterilir.
 
 4.3.4 ile bellek kartında modül sayısı, kapasite ve Windows’un bildirdiği yapılandırılmış hız gösterilir. Model kodları için karta dokun.
+
+4.3.5 ile ses mikserine renkli sürgüler ve her uygulama için ayrı bir sessize alma düğmesi eklendi. Varsayılan Spotify profilinde oynatma kontrolleri üstte, Sözler ve Ses mikseri altta yer alır. Özel tuş dizilimleri korunur.
