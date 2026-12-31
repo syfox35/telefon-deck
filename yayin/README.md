@@ -1,4 +1,4 @@
-# Telefon Deck 4.3.8
+# Telefon Deck 4.3.9
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -70,3 +70,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.3.7 ile Windows medya küçük resimleri YouTube’da geniş biçimde gösterilir. Oynatıcı Spotify’da yeşil, YouTube’da kırmızıdır. Spotify’da Beğenildi düğmesine tekrar dokunarak eşleşen parçayı Beğenilen Şarkılar listesinden kaldırabilirsin. Spotify masaüstü uygulamasındaki menü kısa süreliğine açılabilir.
 
 4.3.8 ile albüm kapaklarında yüksek çözünürlük tercih edilir. YouTube için Deck, çalan başlıkla eşleşen tek tarayıcı penceresinin adres çubuğundan video kimliğini alıp i.ytimg.com üzerinden daha büyük bir kapak arar. Bulamazsa Windows kapağı korunur.
+
+4.3.9 Spotify beğeni durumunu belirsiz olduğunda Beğenilen Şarkılar kutusundan kontrol eder. Bu sırada Spotify liste menüsü kısa süre görünebilir. Okuma sırasında gelen dokunuş bir kez işlenir. Parça değişirse bekleyen dokunuş iptal edilir.
