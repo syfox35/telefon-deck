@@ -1,4 +1,4 @@
-# Telefon Deck 4.2.6
+# Telefon Deck 4.2.7
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -40,3 +40,5 @@ USB bağlantısında otomatik dokunma kısıtlıysa telefonun kilidini açıp ek
 
 
 4.2.6 ile ana ekranda uygulama logoları korunur ve büyütülür. Sekme taşı düğmesi sağ panelde ortalanır. Tuş ışıkları, sıcaklık göstergeleri ve kapak renklerine uyum sağlayan medya paneli yenilendi.
+
+4.2.7 ile ses ve medya panelinin yüklenmesi düzeltildi. USB ile otomatik açılış yalnızca Fully Kiosk Browser kullanır. Fully yanıt vermezse başka tarayıcı açılmaz.
