@@ -1,4 +1,4 @@
-# Telefon Deck 4.2.10
+# Telefon Deck 4.3.0
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -46,3 +46,11 @@ USB bağlantısında otomatik dokunma kısıtlıysa telefonun kilidini açıp ek
 4.2.9 ile mikrofon göstergesi Discord masaüstü uygulamasının Sustur düğmesini Windows erişilebilirlik arayüzünden okur. Yeşil, Discord’da susturmanın kapalı olduğunu, kırmızı ise açık olduğunu gösterir. Düğme okunamazsa simge gri olur. Gösterge fiziksel mikrofon anahtarını veya Windows mikrofon ayarını izlemez. Ek kurulum gerekmez. Kısayol aynı kalır.
 
 4.2.10 sürümünde Discord küçültüldüğünde veya tepsiye gizlendiğinde ≈ işareti tahmini durumu gösterir. Deck, Scroll Lock basışlarını ve kendi mikrofon düğmesini son bilinen değere uygular. Scroll Lock ve Ctrl + Shift + F9 Discord’da susturma kısayolu olarak ayarlanmış olmalıdır. Tuş geçmişi kaydedilmez. Discord penceresi açıldığında gösterge yeniden eşitlenir. Başlangıçta okunan son değer eski olabilir. Gri soru işareti durumun bilinmediğini belirtir.
+
+## Otomatik profiller
+
+4.3.0 ile ön plandaki uygulamanın dosya adı eşleştiğinde yalnızca sol üst tuşlar değişir. Sağdaki medya ve ölçümler, alt eylemler ve CS2 maç ekranı korunur. CS2, Spotify ve Brave profilleri hazır gelir.
+
+Telefonda ⇄ Profiller veya etkin profil adına dokun. Yeni ile ad ver, öndeki uygulamayı seç veya .exe adını yaz. Uygulamayı boş bırakmak yalnızca elle seçilen bir profil oluşturur. Listeden 1–10 tuş ekle, oklarla sırala ve Kaydet. Profil adına dokunarak düzenle. Sabitle otomatik geçişi durdurur. Otomatik ile geri dön. Masaüstü mevcut tuş düzenini sabitler. Brave komutları yalnızca Brave öndeyken çalışır.
+
+Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklanır. Eşleşen istemcilere ön pencerenin uygulama adı iletilir. Pencere başlığı ve dosya yolu profiller için gönderilmez.
