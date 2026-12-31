@@ -1,4 +1,4 @@
-# Telefon Deck 4.3.16
+# Telefon Deck 4.3.17
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -86,3 +86,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.3.15 Yatay Spotify ekranına plak grafiği, dalga biçimli ilerleme çubuğu ve büyük oynatma düğmesi eklendi.
 
 4.3.16 Spotify yatay ekranında düz süre çubuğu ve müzik çalarken dönen plak kullanılır.
+
+4.3.17 Yatay Spotify ekranında albüm kapağı plak çapının yüzde 75’ini kaplar ve plakla birlikte döner.
