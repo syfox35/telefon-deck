@@ -1,4 +1,4 @@
-# Telefon Deck 4.3.18
+# Telefon Deck 4.3.19
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -90,3 +90,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.3.17 Yatay Spotify ekranında albüm kapağı plak çapının yüzde 75’ini kaplar ve plakla birlikte döner.
 
 4.3.18 Yatay YouTube ekranında geniş video kapağı, kanal adı, düz kırmızı süre çubuğu ve yeni oynatma tuşları kullanılır.
+
+4.3.19 Eski telefonlar için gizli grafik çizimleri ve yinelenen medya güncellemeleri azaltıldı. Kapak arka planları renk örnekleriyle oluşturuluyor.
