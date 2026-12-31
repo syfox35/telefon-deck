@@ -1,4 +1,4 @@
-# Telefon Deck 4.3.0
+# Telefon Deck 4.3.1
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -54,3 +54,5 @@ USB bağlantısında otomatik dokunma kısıtlıysa telefonun kilidini açıp ek
 Telefonda ⇄ Profiller veya etkin profil adına dokun. Yeni ile ad ver, öndeki uygulamayı seç veya .exe adını yaz. Uygulamayı boş bırakmak yalnızca elle seçilen bir profil oluşturur. Listeden 1–10 tuş ekle, oklarla sırala ve Kaydet. Profil adına dokunarak düzenle. Sabitle otomatik geçişi durdurur. Otomatik ile geri dön. Masaüstü mevcut tuş düzenini sabitler. Brave komutları yalnızca Brave öndeyken çalışır.
 
 Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklanır. Eşleşen istemcilere ön pencerenin uygulama adı iletilir. Pencere başlığı ve dosya yolu profiller için gönderilmez.
+
+4.3.1 ile profil tuşlarına renkli vektör simgeleri eklendi. Oynat ve duraklat simgesi etkin medya durumunu izler.
