@@ -1,4 +1,4 @@
-# Telefon Deck 4.2.3
+# Telefon Deck 4.2.4
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -36,4 +36,6 @@ USB bağlantısında otomatik dokunma kısıtlıysa telefonun kilidini açıp ek
 
 4.2.2 ile uygulama paketi başlatıcıyı da içerir. Deck açıkken güncelleme alınır. Yazılabilir uygulama klasöründe baslat.py doğrulama sonrası otomatik değiştirilir ve önceki dosya baslat.py.bak olarak saklanır. Yeni başlatıcı bir sonraki açılışta devreye girer. Aynı telefon-deck.cmd dosyasını kullanabilirsin.
 
-4.2.3 ile Deck, Windows’ta Libre Hardware Monitor kuruluysa standart konumlarda arayıp küçültülmüş olarak açmayı dener. Taşınabilir sürüm için Libre açıkken Deck’i bir kez başlat. İşlem yolu okunabilirse Deck konumu hatırlar. Alternatif olarak LHM_EXE ortam değişkenine LibreHardwareMonitor.exe dosyasının tam yolunu yazabilirsin. Sıcaklıklar için Libre web sunucusunun 8085 portunda çalışması gerekir. Erişimi yalnızca yerel bilgisayarla sınırla.
+4.2.3 ile Deck, Windows’ta Libre Hardware Monitor kuruluysa standart konumlarda arayıp küçültülmüş olarak açmayı dener. Taşınabilir sürüm için Libre açıkken Deck’i bir kez başlat. İşlem yolu okunabilirse Deck konumu hatırlar. Alternatif olarak LHM_EXE ortam değişkenine LibreHardwareMonitor.exe dosyasının tam yolunu yazabilirsin. Deck önce 8085 portunu, veri yoksa Windows WMI üzerinden Libre sensörlerini dener. Erişimi yalnızca yerel bilgisayarla sınırla.
+
+4.2.4 ile Performans ekranında sürüm ve Libre bağlantı durumu görünür. Libre bulunamadığında Deck açıkken LibreHardwareMonitor.exe dosyasını bir kez aç. Windows konumunu bildirirse Deck sonraki açılış için kaydeder.
