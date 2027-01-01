@@ -1,4 +1,4 @@
-# Telefon Deck 4.4.15
+# Telefon Deck 4.4.16
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -136,3 +136,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.4.14 CS2 maç ekranı ve performans verileri birleştirildi. CS2 ölçümü için AMD CNext ile kurulu PresentMon kullanılır. Diğer oyunlarda RTSS otomatik başlatma açıksa Windows yönetici onayı isteyebilir.
 
 4.4.15 CS2 maç ekranında takım renkleri, skor rakamları, tur akışı, performans göstergeleri ve menü tuşları yenilendi.
+
+4.4.16 CS2 ekranında takım renkleri güçlendirildi. Tur geçmişi, maç istatistikleri ve kısayollarda mavi ve turuncu vurgular kullanıldı.
