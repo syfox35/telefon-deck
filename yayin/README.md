@@ -1,4 +1,4 @@
-# Telefon Deck 4.4.8
+# Telefon Deck 4.4.9
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -122,3 +122,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.4.7 RAM çizimi yerine kapasite çubuğu eklendi. Performans kartları sadeleştirildi.
 
 4.4.8 USB bağlantısı kurulunca önceden yüklenmiş Deck Yardımcısı varsa ekranı uyandırmak için çağrılır. Android yardımcısı pakete dahil değildir.
+
+4.4.9 Saate göre Deck karartması ve ön plandaki uygulamaya göre tema renkleri eklendi. Ayarlar üzerinden ayrı ayrı kapatılabilir.
