@@ -1,4 +1,4 @@
-# Telefon Deck 4.4.24
+# Telefon Deck 4.4.25
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -154,3 +154,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.4.23 Ana ekranda eşit boyutlu 5 × 2 tuş düzeni ve hizalı uygulama simgeleri.
 
 4.4.24 Yatay ana ekranda medya kartı, ses kontrolü ve CPU/GPU göstergeleri yenilendi.
+
+4.4.25 CS2 maç özeti yenilendi. Tur dağılımı, K/D ve MVP kartları eklendi.
