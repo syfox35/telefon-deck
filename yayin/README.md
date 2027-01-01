@@ -1,4 +1,4 @@
-# Telefon Deck 4.4.23
+# Telefon Deck 4.4.24
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -152,3 +152,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.4.22 Ana ekranda iki geniş kısayol, 30 saniyelik yük grafikleri ve kapağa uyumlu medya kartı.
 
 4.4.23 Ana ekranda eşit boyutlu 5 × 2 tuş düzeni ve hizalı uygulama simgeleri.
+
+4.4.24 Yatay ana ekranda medya kartı, ses kontrolü ve CPU/GPU göstergeleri yenilendi.
