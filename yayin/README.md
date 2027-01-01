@@ -1,4 +1,4 @@
-# Telefon Deck 4.4.5
+# Telefon Deck 4.4.6
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -116,3 +116,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.4.4 Fan çizimleri büyütüldü, GPU gövdesi ve CPU soğutucusu yenilendi.
 
 4.4.5 Performans ekranına takılı bellek sayısına göre dört adede kadar RAM çizimi eklendi.
+
+4.4.6 RAM kartı çelik mavisine döndü. Bellek çizimi doğrudan kart içinde gösteriliyor.
