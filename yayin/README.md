@@ -1,4 +1,4 @@
-# Telefon Deck 4.4.17
+# Telefon Deck 4.4.18
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -140,3 +140,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.4.16 CS2 ekranında takım renkleri güçlendirildi. Tur geçmişi, maç istatistikleri ve kısayollarda mavi ve turuncu vurgular kullanıldı.
 
 4.4.17 CS2 orta şeridi tur aşamasına göre değişir. Bomba sayacı kurulma anı algılandığında 40 saniye üzerinden tahmin edilir. Hasar yalnızca oyun bildirdiğinde gösterilir.
+
+4.4.18 CS2 maç paneli sadeleştirildi. Aktif silah çizimleri ve küçük CPU/GPU göstergeleri eklendi.
