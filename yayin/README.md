@@ -1,4 +1,4 @@
-# Telefon Deck 4.4.18
+# Telefon Deck 4.4.19
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -142,3 +142,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.4.17 CS2 orta şeridi tur aşamasına göre değişir. Bomba sayacı kurulma anı algılandığında 40 saniye üzerinden tahmin edilir. Hasar yalnızca oyun bildirdiğinde gösterilir.
 
 4.4.18 CS2 maç paneli sadeleştirildi. Aktif silah çizimleri ve küçük CPU/GPU göstergeleri eklendi.
+
+4.4.19 CS2 satın alma şeridi kaldırıldı. CPU ve GPU göstergeleri küçültüldü. CS2 kapak resmi ve AK-47 simgesi yerel Steam kurulumundan okunur.
