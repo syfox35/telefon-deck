@@ -1,4 +1,4 @@
-# Telefon Deck 4.4.27
+# Telefon Deck 4.4.28
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -160,3 +160,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.4.26 CS2 oyun içi skor, tur farkı, istatistikler ve performans paneli yenilendi.
 
 4.4.27 CS2 silah ve ekipman simgeleri yerel oyun arşivinden okunur. Görseller pakete dahil değildir.
+
+4.4.28 CS2 kaplama kodu mevcut olduğunda yerel arşivden renkli silah önizlemesi gösterilir. Görseller dağıtıma dahil değildir.
