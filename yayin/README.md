@@ -1,4 +1,4 @@
-# Telefon Deck 4.4.13
+# Telefon Deck 4.4.14
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -132,3 +132,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.4.12 Yatay ana ekranda sabit araç sütunu, mikserde dikey sürgüler, performansta geniş grafikler ve disk sütunu, medyada alt kontrol çubuğu, oyun ve Discord panellerinde yan menü eklendi.
 
 4.4.13 Ana ekranda 0–100 °C sıcaklık halkaları ve iki puanlık ince ayar tuşlarıyla ses sürgüsü yenilendi.
+
+4.4.14 CS2 maç ekranı ve performans verileri birleştirildi. CS2 ölçümü için AMD CNext ile kurulu PresentMon kullanılır. Diğer oyunlarda RTSS otomatik başlatma açıksa Windows yönetici onayı isteyebilir.
