@@ -1,4 +1,4 @@
-# Telefon Deck 4.4.20
+# Telefon Deck 4.4.21
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -146,3 +146,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.4.19 CS2 satın alma şeridi kaldırıldı. CPU ve GPU göstergeleri küçültüldü. CS2 kapak resmi ve AK-47 simgesi yerel Steam kurulumundan okunur.
 
 4.4.20 CS2 maç sonu özeti eklendi. Son tamamlanan maçın skoru ve kişisel istatistikleri Son Rapor üzerinden yeniden açılabilir.
+
+4.4.21 Profil düzenleri ve performans grafikleri yenilendi.
