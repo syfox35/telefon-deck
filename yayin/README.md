@@ -1,4 +1,4 @@
-# Telefon Deck 4.4.21
+# Telefon Deck 4.4.22
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -148,3 +148,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.4.20 CS2 maç sonu özeti eklendi. Son tamamlanan maçın skoru ve kişisel istatistikleri Son Rapor üzerinden yeniden açılabilir.
 
 4.4.21 Profil düzenleri ve performans grafikleri yenilendi.
+
+4.4.22 Ana ekranda iki geniş kısayol, 30 saniyelik yük grafikleri ve kapağa uyumlu medya kartı.
