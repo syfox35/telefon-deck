@@ -1,4 +1,4 @@
-# Telefon Deck 4.4.10
+# Telefon Deck 4.4.11
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -126,3 +126,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.4.9 Saate göre Deck karartması ve ön plandaki uygulamaya göre tema renkleri eklendi. Ayarlar üzerinden ayrı ayrı kapatılabilir.
 
 4.4.10 Görünmez yön işaretleri içeren YouTube başlıklarında medya kaynağı ve kapak eşleştirmesi düzeltildi.
+
+4.4.11 Yatay ana ekran, medya, performans, ses mikseri, oyun, rapor, Discord, ayarlar ve yardımcı panellerin görünümü yenilendi. Disk göstergeleri %75 ve %90 dolulukta renk değiştirir.
