@@ -1,4 +1,4 @@
-# Telefon Deck 4.4.37
+# Telefon Deck 4.4.38
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -180,3 +180,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.4.36 Profil oluşturma ve düzenleme ekranı yenilendi. İki tuşa dokunarak yer değiştirme ve kategorilere ayrılmış tuş seçici eklendi.
 
 4.4.37 Performans ekranındaki RAM çubuğu ve grafik noktalarının diğer sekmelerde görünmesi düzeltildi.
+
+4.4.38 Yeni yayın komutuyla ilk dağıtım
