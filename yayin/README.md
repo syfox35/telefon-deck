@@ -1,4 +1,4 @@
-# Telefon Deck 4.4.30
+# Telefon Deck 4.4.31
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -166,3 +166,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.4.29 Discord, ayarlar, oyun modu ve son rapor ekranları yenilendi. Son 60 saniyenin FPS grafiği eklendi.
 
 4.4.30 Modem ping ölçümü ve kare süresi göstergesi kaldırıldı. Oyun modu ve son rapordaki FPS grafiği ve sıcaklık kartları büyütüldü.
+
+4.4.31 Yatay performans ekranında CPU ve GPU grafikleri yan yana, RAM ve disk bilgileri ayrı alanlarda gösterilir.
