@@ -1,4 +1,4 @@
-# Telefon Deck 4.4.35
+# Telefon Deck 4.4.36
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -176,3 +176,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.4.34 Yatay masaüstünde 15 eşit tuş, tek satırlı üst menü ve genişletilmiş medya kontrolleri.
 
 4.4.35 Brave, Spotify ve CS2 profillerine 5 × 3 eşit tuş düzeni ve sabit alt sıra eklendi.
+
+4.4.36 Profil oluşturma ve düzenleme ekranı yenilendi. İki tuşa dokunarak yer değiştirme ve kategorilere ayrılmış tuş seçici eklendi.
