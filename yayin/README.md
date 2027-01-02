@@ -1,4 +1,4 @@
-# Telefon Deck 4.4.32
+# Telefon Deck 4.4.33
 
 [Windows ZIP indir](https://github.com/syfox35/telefon-deck/raw/refs/heads/main/yayin/telefon-deck-windows.zip)
 
@@ -170,3 +170,5 @@ Profiller bilgisayardaki Otomatik klasöründe profiller.json dosyasında saklan
 4.4.31 Yatay performans ekranında CPU ve GPU grafikleri yan yana, RAM ve disk bilgileri ayrı alanlarda gösterilir.
 
 4.4.32 Yatay ses mikserinde geniş sürgüler, seviye ölçekleri ve ayrı sessiz ve kapalı kanal görünümleri eklendi.
+
+4.4.33 Spotify ve YouTube yatay ekranları yeniden düzenlendi. YouTube için 10 saniye geri ve ileri düğmeleri eklendi.
